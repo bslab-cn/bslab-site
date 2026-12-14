@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSLab · 宝世数字实验室 | Open-Source AI Workflow Tools</title>
+  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 与 DSH Go 打造的开源 AI 效率插件全家桶：双环额度监控、上下文压缩与 3D 预览、多引擎 AI 生图与视频无限画布。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Cpath d='M9 10h8a4 4 0 0 1 0 8H9V10zm0 8h9.5a4.5 4.5 0 0 1 0 9H9v-9z' fill='none' stroke='%23E5B869' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.5' fill='%2334D399'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-elev: #10131b;
+      --bg-card: rgba(18, 22, 32, 0.78);
+      --bg-card-hover: rgba(24, 30, 44, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #eef1f7;
+      --text-muted: #98a2b3;
+      --text-dim: #667085;
+      --accent: #e5b869;
+      --accent-soft: rgba(229, 184, 105, 0.12);
+      --accent-border: rgba(229, 184, 105, 0.32);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --sky: #60a5fa;
+      --code-bg: #06080c;
+      --grid-color: rgba(255, 255, 255, 0.03);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Inter, system-ui, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8f9fb;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #b47b20;
+      --accent-soft: rgba(180, 123, 32, 0.1);
+      --accent-border: rgba(180, 123, 32, 0.28);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --sky: #2563eb;
+      --code-bg: #f1f5f9;
+      --grid-color: rgba(15, 23, 42, 0.035);
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(229, 184, 105, 0.11), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 85% 15%, rgba(52, 211, 153, 0.07), transparent 65%),
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 17px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: #0d1017;
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 0 20px rgba(229, 184, 105, 0.16);
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5.2vw, 56px);
+      line-height: 1.14;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(120deg, var(--accent) 0%, #f5d89e 50%, var(--emerald) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 34px;
+      font-size: 16.5px;
+      color: var(--text-muted);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #111318;
+      font-weight: 650;
+      font-size: 14.5px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(229, 184, 105, 0.25);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 550;
+      font-size: 14.5px;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .metric {
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .sec-sub {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 560px;
+    }
+
+    /* Plugin Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 30%, transparent);
+    }
+    .badge-lab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .ver {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .pkg-name {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--text) 6%, transparent);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .cmd-box code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .copy-btn.copied {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .card-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 550;
+    }
+    .card-links a {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+    .card-links a:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Native App Highlight Card */
+    .native-card {
+      margin-top: 20px;
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(96, 165, 250, 0.12), transparent 45%),
+        var(--bg-card);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .native-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+    .badge-native {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+    }
+
+    /* Enterprise Bridge */
+    .bridge-card {
+      padding: 36px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(229, 184, 105, 0.14), transparent 45%),
+        var(--bg-card);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .bridge-list {
+      display: grid;
+      gap: 12px;
+    }
+    .bridge-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--bg) 65%, transparent);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .bridge-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .corp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.18s ease;
+    }
+    .corp-badge:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid var(--accent-border);
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 920px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .native-card { grid-template-columns: 1fr; padding: 24px; }
+      .bridge-card { grid-template-columns: 1fr; padding: 26px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .nav-links, .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 32 32">
+            <path d="M8 9h9a4.2 4.2 0 0 1 0 8.4H8V9zm0 8.4h10.2a4.6 4.6 0 0 1 0 9.2H8v-9.2z" fill="none" stroke="#E5B869" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="24" cy="9" r="2.7" fill="#34D399"/>
+          </svg>
+        </span>
+        <span>BSLab</span>
+        <span class="brand-sub" data-i18n="brandSub">宝世数字实验室</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#plugins" data-i18n="navPlugins">核心插件</a>
+        <a href="#labs" data-i18n="navLabs">实验室新品</a>
+        <a href="#enterprise" data-i18n="navEnterprise">实业联动</a>
+        <a href="https://github.com/dawangjiaowolaixunshan-dot" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="pill-btn" id="langBtn" type="button">EN</button>
+        <button class="pill-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="eyebrow">BSLab · 宝世数字实验室 · bslab.cn</span>
+        </div>
+        <h1>
+          <span data-i18n="heroTitle1">用实业精神，打磨</span><br/>
+          <span class="hl" data-i18n="heroTitle2">AI 开源工具矩阵</span>
+        </h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          出自宝世实业体系的开源数字实验室——拒绝三天热度的概念玩具，把实体制造的品控、稳定性与长期主义，写进每一款 DeepSeek Harness (DSH) 与 DSH Go 效率插件里。
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn-primary" id="copyAllBtn" type="button" data-i18n="ctaCopyAll">一键复制 3 件套安装命令</button>
+          <a class="btn-secondary" href="https://github.com/dawangjiaowolaixunshan-dot" target="_blank" rel="noopener" data-i18n="ctaGithub">★ 访问 GitHub 主页</a>
+          <a class="btn-secondary" href="#enterprise" data-i18n="ctaCorp">了解宝世母品牌 →</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-val">4</div>
+            <div class="metric-label" data-i18n="m1">已上线开源产品</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">3</div>
+            <div class="metric-label" data-i18n="m2">实验室封板待发新品</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">0</div>
+            <div class="metric-label" data-i18n="m3">宿主核心侵入补丁</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">MIT</div>
+            <div class="metric-label" data-i18n="m4">完全开源 · 持续维护</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plugins">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">PRODUCTION SUITE · LIVE ON NPM & GITHUB</div>
+            <h2 class="sec-title" data-i18n="sec1Title">BSLab 主力插件全家桶</h2>
+          </div>
+          <p class="sec-sub" data-i18n="sec1Sub">全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Plugin 1 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-live">● LIVE ON NPM</span>
+              <span class="ver">v0.10.0</span>
+            </div>
+            <h3 data-i18n="p1Title">额度监控与免费 Gemini 中枢</h3>
+            <div class="pkg-name">dsh-quota-gemini-bslab</div>
+            <p data-i18n="p1Desc">
+              统一监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道，以及 `/dsh-host` 远程排队安全重启。
+            </p>
+            <div class="tags">
+              <span class="tag">Antigravity</span>
+              <span class="tag">Claude / Codex</span>
+              <span class="tag">Free Gemini 600K</span>
+              <span class="tag">Dual-Ring Quota</span>
+              <span class="tag">DSH Go</span>
+            </div>
+            <div class="cmd-box">
+              <code>dsh plugin add dsh-quota-gemini-bslab</code>
+              <button class="copy-btn" data-copy="dsh plugin add dsh-quota-gemini-bslab" data-i18n="copy">复制</button>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/dawangjiaowolaixunshan-dot/dsh-quota-gemini-bslab" target="_blank" rel="noopener">★ GitHub</a>
+              <a href="https://www.npmjs.com/package/dsh-quota-gemini-bslab" target="_blank" rel="noopener">npm ↗</a>
+            </div>
+          </article>
+
+          <!-- Plugin 2 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-live">● LIVE ON NPM</span>
+              <span class="ver">v1.3.0</span>
+            </div>
+            <h3 data-i18n="p2Title">上下文压缩与全能预览工作台</h3>
+            <div class="pkg-name">dsh-compact-preview-bslab</div>
+            <p data-i18n="p2Desc">
+              65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。
+            </p>
+            <div class="tags">
+              <span class="tag">65% Auto /compact</span>
+              <span class="tag">3D STL / 3MF</span>
+              <span class="tag">HTML Canvas</span>
+              <span class="tag">Auto-Pin</span>
+              <span class="tag">Office Docs</span>
+            </div>
+            <div class="cmd-box">
+              <code>dsh plugin add dsh-compact-preview-bslab</code>
+              <button class="copy-btn" data-copy="dsh plugin add dsh-compact-preview-bslab" data-i18n="copy">复制</button>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/dawangjiaowolaixunshan-dot/dsh-compact-preview-bslab" target="_blank" rel="noopener">★ GitHub</a>
+              <a href="https://www.npmjs.com/package/dsh-compact-preview-bslab" target="_blank" rel="noopener">npm ↗</a>
+            </div>
+          </article>
+
+          <!-- Plugin 3 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-live">● LIVE ON NPM</span>
+              <span class="ver">v2.1.0</span>
+            </div>
+            <h3 data-i18n="p3Title">五通道 AI 生图与视频无限画布</h3>
+            <div class="pkg-name">dsh-image-video-canvas-bslab</div>
+            <p data-i18n="p3Desc">
+              串联 Google Flow（Nano Banana 3）、Veo 图生视频、Gemini/ChatGPT 网页端、GPT Image / FLUX 与本地 LocalAI 五通道智能接力；支持编号圈选像素锁精修、离线 BiRefNet 秒抠、自由积木转透明分层 SVG 与视频定格抽帧。
+            </p>
+            <div class="tags">
+              <span class="tag">Nano Banana 3</span>
+              <span class="tag">Veo Video</span>
+              <span class="tag">BiRefNet Cutout</span>
+              <span class="tag">Layered SVG</span>
+              <span class="tag">FLUX / GPT</span>
+            </div>
+            <div class="cmd-box">
+              <code>dsh plugin add dsh-image-video-canvas-bslab</code>
+              <button class="copy-btn" data-copy="dsh plugin add dsh-image-video-canvas-bslab" data-i18n="copy">复制</button>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/dawangjiaowolaixunshan-dot/dsh-image-video-canvas-bslab" target="_blank" rel="noopener">★ GitHub</a>
+              <a href="https://www.npmjs.com/package/dsh-image-video-canvas-bslab" target="_blank" rel="noopener">npm ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Native macOS Open-Source App: PrismCap -->
+        <article class="native-card" id="prismcap">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+              <span class="badge-native">◆ NATIVE MACOS APP</span>
+              <span class="ver">v0.6.1 · Open Source</span>
+            </div>
+            <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;" data-i18n="appTitle">PrismCap（棱影）· 原生菜单栏录屏截屏控制中心</h3>
+            <div class="pkg-name">dawangjiaowolaixunshan-dot/PrismCap</div>
+            <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="appDesc">
+              基于 Rust 零依赖核心与 macOS 原生 SwiftUI 打造的独立开源桌面工具：主打防卡死高帧录屏、零动画极速截屏、硬件快捷控制与轻量菜单栏常驻体验，用底层系统工程标准打磨日常生产力。
+            </p>
+            <div class="tags" style="margin-bottom: 0;">
+              <span class="tag">Rust Core</span>
+              <span class="tag">macOS SwiftUI</span>
+              <span class="tag">Zero-Lag Recording</span>
+              <span class="tag">Instant Screenshot</span>
+              <span class="tag">Hardware Control</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="bridge-item">
+              <strong data-i18n="appF1t">零依赖 Rust 内核 + 原生 SwiftUI</strong>
+              <span data-i18n="appF1d">告别臃肿 Electron 内存占用，冷启瞬开、录屏稳如磐石。</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/dawangjiaowolaixunshan-dot/PrismCap" target="_blank" rel="noopener">★ GitHub 源码</a>
+              <a href="https://github.com/dawangjiaowolaixunshan-dot/PrismCap/releases" target="_blank" rel="noopener" data-i18n="appRel">Releases 下载 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="labs">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">INCUBATOR · COMING SOON</div>
+            <h2 class="sec-title" data-i18n="sec2Title">实验室新品预告</h2>
+          </div>
+          <p class="sec-sub" data-i18n="sec2Sub">已在 BSLab 内部完成多轮高强度测试，即将陆续以 -bslab 系列开源上架。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-lab">◆ COMING SOON</span>
+              <span class="ver">v0.1.0</span>
+            </div>
+            <h3 data-i18n="l1Title">多脑中立接入母舰</h3>
+            <div class="pkg-name">dsh-claude-codex-bridge-bslab (Planned)</div>
+            <p data-i18n="l1Desc">
+              活体探测可热拔插接入本机已登录的官方 OpenAI Codex 与独立 Claude Code，配备确定性高危红线审批桥、会话热接管与统一双池余量注册表。
+            </p>
+            <div class="tags">
+              <span class="tag">Claude Code</span>
+              <span class="tag">OpenAI Codex</span>
+              <span class="tag">Safety Gate</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-lab">◆ COMING SOON</span>
+              <span class="ver">v0.1.0</span>
+            </div>
+            <h3 data-i18n="l2Title">防烂尾 · 双屏物理注意力护航</h3>
+            <div class="pkg-name">dsh-focus-notify-bslab (Planned)</div>
+            <p data-i18n="l2Desc">
+              副屏 AI 线程完工或待批时，避开打字与会议/投屏禁区，通过非抢焦点原生 HUD 预告后平滑居中呈报；批完自动退回副屏并还原前序应用焦点。
+            </p>
+            <div class="tags">
+              <span class="tag">macOS Swift HUD</span>
+              <span class="tag">Multi-Monitor</span>
+              <span class="tag">Anti-Interrupt</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-lab">◆ COMING SOON</span>
+              <span class="ver">v0.1.0</span>
+            </div>
+            <h3 data-i18n="l3Title">多屏自适应高清界面缩放</h3>
+            <div class="pkg-name">dsh-ui-zoom-bslab (Planned)</div>
+            <p data-i18n="l3Desc">
+              外接高分大屏（如 Studio Display）时自动在笔记本副屏清晰放大全界面字体与按钮；拔掉带出门单屏使用或拖到大屏时自动恢复 100%，零弹窗偏移。
+            </p>
+            <div class="tags">
+              <span class="tag">Studio Display</span>
+              <span class="tag">Auto Zoom</span>
+              <span class="tag">Zero Offset</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="enterprise">
+      <div class="container">
+        <div class="bridge-card">
+          <div>
+            <div class="sec-kicker">POWERED BY BAOSHI · 实业精神 × 开源数字实验室</div>
+            <h2 class="sec-title" style="margin-bottom: 14px;" data-i18n="entTitle">从实体制造到开源软件：同一套品控标准</h2>
+            <p style="color: var(--text-muted); font-size: 14.5px; margin-bottom: 24px;" data-i18n="entDesc">
+              BSLab（宝世数字实验室）脱胎于宝世实业体系。做实业讲究良率、稳定与长期交付；我们把这套标准带进 AI 开源社区——每一款插件都在真实业务与多模型协作一线反复压测，不拼噱头、不半途弃坑。
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+              <a class="btn-primary" id="corpMainLink" href="https://www.baoshi-bio.com/" target="_blank" rel="noopener" data-i18n="entBtn">访问宝世企业官网 ↗</a>
+              <a class="btn-secondary" href="https://github.com/dawangjiaowolaixunshan-dot" target="_blank" rel="noopener" data-i18n="entIssue">开源合作与反馈</a>
+            </div>
+          </div>
+
+          <div class="bridge-list">
+            <div class="bridge-item">
+              <strong data-i18n="b1t">生产级安全与稳定性</strong>
+              <span data-i18n="b1d">全套插件经多轮红队自检与自动化回归，默认最小权限准入校验与本地凭证隔离。</span>
+            </div>
+            <div class="bridge-item">
+              <strong data-i18n="b2t">全栈 AI 工作流闭环</strong>
+              <span data-i18n="b2d">从多模型算力调度、视觉与视频创作，到 3D 打印流形体检与手机端远程运维一站打通。</span>
+            </div>
+            <div class="bridge-item">
+              <strong data-i18n="b3t">长期主义企业背书</strong>
+              <span data-i18n="b3d">依托宝世实体业务持续迭代，不弃坑、不锁死核心，与 DSH 生态共同演进。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <strong style="color: var(--text);">BSLab · bslab.cn</strong>
+        <span data-i18n="footerCopy">© 2026 宝世数字实验室 (Baoshi Digital Lab) · MIT Open Source</span>
+      </div>
+      <div class="footer-links">
+        <a class="corp-badge" id="corpFooterLink" href="https://www.baoshi-bio.com/" target="_blank" rel="noopener" data-i18n="footerCorp">宝世企业官网 ↗</a>
+        <a href="https://github.com/dawangjiaowolaixunshan-dot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.npmjs.com/~dlandwt" target="_blank" rel="noopener">npm</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 配置区：拿到宝世企业正式官网网址后，直接替换下方字符串即可全站生效
+    const BAOSHI_OFFICIAL_URL = "https://www.baoshi-bio.com/";
+
+    const i18n = {
+      zh: {
+        brandSub: "宝世数字实验室",
+        navPlugins: "核心插件",
+        navLabs: "实验室新品",
+        navEnterprise: "实业联动",
+        eyebrow: "BSLab · 宝世数字实验室 · bslab.cn",
+        heroTitle1: "用实业精神，打磨",
+        heroTitle2: "AI 开源工具矩阵",
+        heroDesc: "出自宝世实业体系的开源数字实验室——拒绝三天热度的概念玩具，把实体制造的品控、稳定性与长期主义，写进每一款 DeepSeek Harness (DSH) 与 DSH Go 效率插件里。",
+        ctaCopyAll: "一键复制 3 件套安装命令",
+        ctaGithub: "★ 访问 GitHub 主页",
+        ctaCorp: "了解宝世母品牌 →",
+        m1: "已上线开源产品",
+        m2: "实验室封板待发新品",
+        m3: "宿主核心侵入补丁",
+        m4: "完全开源 · 持续维护",
+        sec1Title: "BSLab 主力插件全家桶",
+        sec1Sub: "全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。",
+        p1Title: "额度监控与免费 Gemini 中枢",
+        p1Desc: "统一监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道，以及 /dsh-host 远程排队安全重启。",
+        p2Title: "上下文压缩与全能预览工作台",
+        p2Desc: "65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。",
+        p3Title: "五通道 AI 生图与视频无限画布",
+        p3Desc: "串联 Google Flow（Nano Banana 3）、Veo 图生视频、Gemini/ChatGPT 网页端、GPT Image / FLUX 与本地 LocalAI 五通道智能接力；支持编号圈选像素锁精修、离线 BiRefNet 秒抠、自由积木转透明分层 SVG 与视频定格抽帧。",
+        copy: "复制",
+        copied: "已复制 ✓",
+        appTitle: "PrismCap（棱影）· 原生菜单栏录屏截屏控制中心",
+        appDesc: "基于 Rust 零依赖核心与 macOS 原生 SwiftUI 打造的独立开源桌面工具：主打防卡死高帧录屏、零动画极速截屏、硬件快捷控制与轻量菜单栏常驻体验，用底层系统工程标准打磨日常生产力。",
+        appF1t: "零依赖 Rust 内核 + 原生 SwiftUI",
+        appF1d: "告别臃肿 Electron 内存占用，冷启瞬开、录屏稳如磐石。",
+        appRel: "Releases 下载 ↗",
+        sec2Title: "实验室新品预告",
+        sec2Sub: "已在 BSLab 内部完成多轮高强度测试，即将陆续以 -bslab 系列开源上架。",
+        l1Title: "多脑中立接入母舰",
+        l1Desc: "活体探测可热拔插接入本机已登录的官方 OpenAI Codex 与独立 Claude Code，配备确定性高危红线审批桥、会话热接管与统一双池余量注册表。",
+        l2Title: "防烂尾 · 双屏物理注意力护航",
+        l2Desc: "副屏 AI 线程完工或待批时，避开打字与会议/投屏禁区，通过非抢焦点原生 HUD 预告后平滑居中呈报；批完自动退回副屏并还原前序应用焦点。",
+        l3Title: "多屏自适应高清界面缩放",
+        l3Desc: "外接高分大屏（如 Studio Display）时自动在笔记本副屏清晰放大全界面字体与按钮；拔掉带出门单屏使用或拖到大屏时自动恢复 100%，零弹窗偏移。",
+        entTitle: "从实体制造到开源软件：同一套品控标准",
+        entDesc: "BSLab（宝世数字实验室）脱胎于宝世实业体系。做实业讲究良率、稳定与长期交付；我们把这套标准带进 AI 开源社区——每一款插件都在真实业务与多模型协作一线反复压测，不拼噱头、不半途弃坑。",
+        entBtn: "访问宝世企业官网 ↗",
+        entIssue: "开源合作与反馈",
+        b1t: "生产级安全与稳定性",
+        b1d: "全套插件经多轮红队自检与自动化回归，默认最小权限准入校验与本地凭证隔离。",
+        b2t: "全栈 AI 工作流闭环",
+        b2d: "从多模型算力调度、视觉与视频创作，到 3D 打印流形体检与手机端远程运维一站打通。",
+        b3t: "长期主义企业背书",
+        b3d: "依托宝世实体业务持续迭代，不弃坑、不锁死核心，与 DSH 生态共同演进。",
+        footerCopy: "© 2026 宝世数字实验室 (Baoshi Digital Lab) · MIT Open Source",
+        footerCorp: "宝世企业官网 ↗",
+        toastAll: "已复制 BSLab 三件套安装命令，可直接粘贴至终端运行",
+        toastOne: "已复制安装命令：",
+        toastCorpPlaceholder: "宝世企业官网链接位已预留，填入正式网址即可一键跳转"
+      },
+      en: {
+        brandSub: "Baoshi Digital Lab",
+        navPlugins: "Plugins",
+        navLabs: "Labs",
+        navEnterprise: "Baoshi Group",
+        eyebrow: "BSLab · Baoshi Digital Lab · bslab.cn",
+        heroTitle1: "Industrial Rigor for",
+        heroTitle2: "Open-Source AI Tools",
+        heroDesc: "An open-source digital lab born inside Baoshi — no weekend hype demos. We bring manufacturing-grade quality control, reliability, and long-term maintenance to every DeepSeek Harness (DSH) & DSH Go plugin.",
+        ctaCopyAll: "Copy All 3 Install Commands",
+        ctaGithub: "★ Star on GitHub",
+        ctaCorp: "About Baoshi →",
+        m1: "Live Open-Source Products",
+        m2: "Upcoming Lab Releases",
+        m3: "Core Host Patches",
+        m4: "Open Source · Active",
+        sec1Title: "BSLab Production Suite",
+        sec1Sub: "Thoroughly tested with host admission security gates and native DSH Go mobile protocol support.",
+        p1Title: "Quota Meter & Free Gemini Hub",
+        p1Desc: "Dual-ring 5h/weekly quota & reset countdown across Antigravity, Claude Code, Codex & Gemini; cache-aware smart reasoning-effort router, free 600K Gemini Desktop/Web dual-channel engine, and safe /dsh-host remote restarts.",
+        p2Title: "Context Compact & Preview Workbench",
+        p2Desc: "65% sweet-spot auto /compact, sidebar project pin & AI finished/approval auto-pin, live ETA progress monitor, live-reload HTML error canvas, zero-dependency 3D (STL/3MF) manifold preview, and 16 Office document formats direct open.",
+        p3Title: "5-Channel AI Image & Video Canvas",
+        p3Desc: "Auto-fallback generation across Google Flow (Nano Banana 3), Veo image-to-video, Gemini/ChatGPT Web, GPT Image / FLUX & LocalAI — featuring pixel-locked numbered inpainting, offline BiRefNet cutout, layered SVG blocks & frame capture.",
+        copy: "Copy",
+        copied: "Copied ✓",
+        appTitle: "PrismCap · Native macOS Screen Recording & Control Center",
+        appDesc: "Standalone open-source macOS menu bar utility engineered with a zero-dependency Rust core and native SwiftUI: freeze-free screen recording, zero-animation instant capture, and quick hardware controls.",
+        appF1t: "Zero-Dependency Rust Core + Native SwiftUI",
+        appF1d: "Lightweight native performance without Electron bloat — instant launch and rock-solid capture.",
+        appRel: "Releases ↗",
+        sec2Title: "From the Lab · Coming Soon",
+        sec2Sub: "Battle-tested inside BSLab and preparing for upcoming -bslab open-source releases.",
+        l1Title: "Neutral Multi-Agent Provider Bridge",
+        l1Desc: "Live-probe hot-swappable drivers connecting local OpenAI Codex and standalone Claude Code with deterministic safety approval gates, session attach, and unified quota snapshots.",
+        l2Title: "Physical Multi-Monitor Focus Guard",
+        l2Desc: "Surfaces finished or approval-pending AI threads via a non-activating macOS Swift HUD after typing pauses, respects screen-sharing shields, and returns DSH to the secondary monitor once done.",
+        l3Title: "Multi-Display Auto UI Zoom",
+        l3Desc: "Automatically scales interface fonts and controls cleanly on the laptop secondary display when attached to an external monitor (e.g. Studio Display), restoring 100% scale on single screen.",
+        entTitle: "From Physical Manufacturing to Open Source: One Quality Standard",
+        entDesc: "BSLab (Baoshi Digital Lab) comes from Baoshi's industrial roots. Manufacturing demands yield, stability, and long-term accountability — we hold our open-source AI plugins to the exact same bar.",
+        entBtn: "Visit Baoshi Official Site ↗",
+        entIssue: "Collaborate on GitHub",
+        b1t: "Production-Grade Security",
+        b1d: "Hardened through multi-round red-team audits, strict host admission checks, and local secret isolation.",
+        b2t: "End-to-End AI Workflows",
+        b2d: "Bridging multi-model routing, visual/video creation, 3D mesh checks, and mobile remote operations.",
+        b3t: "Long-Term Enterprise Backing",
+        b3d: "Backed by real industrial operations for continuous maintenance alongside the DSH ecosystem.",
+        footerCopy: "© 2026 Baoshi Digital Lab (BSLab) · MIT Open Source",
+        footerCorp: "Baoshi Official Site ↗",
+        toastAll: "Copied install commands for all 3 BSLab plugins",
+        toastOne: "Copied: ",
+        toastCorpPlaceholder: "Corporate site link slot is ready — configure BAOSHI_OFFICIAL_URL to enable."
+      }
+    };
+
+    let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function applyLang() {
+      const dict = i18n[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中文";
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀" : "☾";
+    });
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+    }
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const cmd = btn.getAttribute("data-copy");
+        await copyText(cmd);
+        btn.classList.add("copied");
+        btn.textContent = i18n[lang].copied;
+        showToast(i18n[lang].toastOne + cmd);
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = i18n[lang].copy;
+        }, 1600);
+      });
+    });
+
+    document.getElementById("copyAllBtn").addEventListener("click", async () => {
+      const all = [
+        "dsh plugin add dsh-quota-gemini-bslab",
+        "dsh plugin add dsh-compact-preview-bslab",
+        "dsh plugin add dsh-image-video-canvas-bslab"
+      ].join(" && ");
+      await copyText(all);
+      showToast(i18n[lang].toastAll);
+    });
+
+    ["corpMainLink", "corpFooterLink"].forEach(id => {
+      const el = document.getElementById(id);
+      if (BAOSHI_OFFICIAL_URL) {
+        el.href = BAOSHI_OFFICIAL_URL;
+        el.target = "_blank";
+        el.rel = "noopener";
+      } else {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast(i18n[lang].toastCorpPlaceholder);
+        });
+      }
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
