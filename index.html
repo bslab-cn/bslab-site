@@ -309,6 +309,11 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
     .card {
       display: flex;
       flex-direction: column;
@@ -577,7 +582,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 920px) {
-      .grid-3 { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .native-card { grid-template-columns: 1fr; padding: 24px; }
       .bridge-card { grid-template-columns: 1fr; padding: 26px; }
       .metrics { grid-template-columns: repeat(2, 1fr); }
@@ -629,18 +634,18 @@
         </p>
 
         <div class="hero-cta">
-          <button class="btn-primary" id="copyAllBtn" type="button" data-i18n="ctaCopyAll">一键复制 3 件套安装命令</button>
+          <button class="btn-primary" id="copyAllBtn" type="button" data-i18n="ctaCopyAll">一键复制 4 件套安装命令</button>
           <a class="btn-secondary" href="https://github.com/dawangjiaowolaixunshan-dot" target="_blank" rel="noopener" data-i18n="ctaGithub">★ 访问 GitHub 主页</a>
           <a class="btn-secondary" href="#enterprise" data-i18n="ctaCorp">了解宝世母品牌 →</a>
         </div>
 
         <div class="metrics">
           <div class="metric">
-            <div class="metric-val">4</div>
+            <div class="metric-val">5</div>
             <div class="metric-label" data-i18n="m1">已上线开源产品</div>
           </div>
           <div class="metric">
-            <div class="metric-val">3</div>
+            <div class="metric-val">2</div>
             <div class="metric-label" data-i18n="m2">实验室封板待发新品</div>
           </div>
           <div class="metric">
@@ -665,7 +670,7 @@
           <p class="sec-sub" data-i18n="sec1Sub">全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <!-- Plugin 1 -->
           <article class="card">
             <div class="card-top">
@@ -749,6 +754,34 @@
               <a href="https://www.npmjs.com/package/dsh-image-video-canvas-bslab" target="_blank" rel="noopener">npm ↗</a>
             </div>
           </article>
+
+          <!-- Plugin 4 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-live">● LIVE ON NPM</span>
+              <span class="ver">v0.1.0</span>
+            </div>
+            <h3 data-i18n="p4Title">后台任务完成与审批零打断提醒</h3>
+            <div class="pkg-name">dsh-task-notify-bslab</div>
+            <p data-i18n="p4Desc">
+              默认左侧工作区置顶清透磨砂呼吸卡片（绝不切走当前会话、不抢键盘焦点、跟随明暗主题与侧栏宽度），15 秒长任务与审批/提问阻塞全自动提醒；支持原地窗口闪动、macOS 双屏防打字 HUD、零权限活跃会议投屏避让与跨重启「明日 09:30 再办」。
+            </p>
+            <div class="tags">
+              <span class="tag">Zero-Interrupt</span>
+              <span class="tag">Sidebar Cards</span>
+              <span class="tag">15s Auto-Watch</span>
+              <span class="tag">Meeting Shield</span>
+              <span class="tag">macOS HUD</span>
+            </div>
+            <div class="cmd-box">
+              <code>dsh plugin add dsh-task-notify-bslab</code>
+              <button class="copy-btn" data-copy="dsh plugin add dsh-task-notify-bslab" data-i18n="copy">复制</button>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/dawangjiaowolaixunshan-dot/dsh-task-notify-bslab" target="_blank" rel="noopener">★ GitHub</a>
+              <a href="https://www.npmjs.com/package/dsh-task-notify-bslab" target="_blank" rel="noopener">npm ↗</a>
+            </div>
+          </article>
         </div>
 
         <!-- Native macOS Open-Source App: PrismCap -->
@@ -795,7 +828,7 @@
           <p class="sec-sub" data-i18n="sec2Sub">已在 BSLab 内部完成多轮高强度测试，即将陆续以 -bslab 系列开源上架。</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <article class="card">
             <div class="card-top">
               <span class="badge-lab">◆ COMING SOON</span>
@@ -810,23 +843,6 @@
               <span class="tag">Claude Code</span>
               <span class="tag">OpenAI Codex</span>
               <span class="tag">Safety Gate</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <span class="badge-lab">◆ COMING SOON</span>
-              <span class="ver">v0.1.0</span>
-            </div>
-            <h3 data-i18n="l2Title">防烂尾 · 双屏物理注意力护航</h3>
-            <div class="pkg-name">dsh-focus-notify-bslab (Planned)</div>
-            <p data-i18n="l2Desc">
-              副屏 AI 线程完工或待批时，避开打字与会议/投屏禁区，通过非抢焦点原生 HUD 预告后平滑居中呈报；批完自动退回副屏并还原前序应用焦点。
-            </p>
-            <div class="tags">
-              <span class="tag">macOS Swift HUD</span>
-              <span class="tag">Multi-Monitor</span>
-              <span class="tag">Anti-Interrupt</span>
             </div>
           </article>
 
@@ -914,7 +930,7 @@
         heroTitle1: "用实业精神，打磨",
         heroTitle2: "AI 开源工具矩阵",
         heroDesc: "出自宝世实业体系的开源数字实验室——拒绝三天热度的概念玩具，把实体制造的品控、稳定性与长期主义，写进每一款 DeepSeek Harness (DSH) 与 DSH Go 效率插件里。",
-        ctaCopyAll: "一键复制 3 件套安装命令",
+        ctaCopyAll: "一键复制 4 件套安装命令",
         ctaGithub: "★ 访问 GitHub 主页",
         ctaCorp: "了解宝世母品牌 →",
         m1: "已上线开源产品",
@@ -929,6 +945,8 @@
         p2Desc: "65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。",
         p3Title: "五通道 AI 生图与视频无限画布",
         p3Desc: "串联 Google Flow（Nano Banana 3）、Veo 图生视频、Gemini/ChatGPT 网页端、GPT Image / FLUX 与本地 LocalAI 五通道智能接力；支持编号圈选像素锁精修、离线 BiRefNet 秒抠、自由积木转透明分层 SVG 与视频定格抽帧。",
+        p4Title: "后台任务完成与审批零打断提醒",
+        p4Desc: "默认左侧工作区置顶清透磨砂呼吸卡片（绝不切走当前会话、不抢键盘焦点、跟随明暗主题与侧栏宽度），15 秒长任务与审批/提问阻塞全自动提醒；支持原地窗口闪动、macOS 双屏防打字 HUD、零权限活跃会议投屏避让与跨重启「明日 09:30 再办」。",
         copy: "复制",
         copied: "已复制 ✓",
         appTitle: "PrismCap（棱影）· 原生菜单栏录屏截屏控制中心",
@@ -956,7 +974,7 @@
         b3d: "依托宝世实体业务持续迭代，不弃坑、不锁死核心，与 DSH 生态共同演进。",
         footerCopy: "© 2026 宝世数字实验室 (Baoshi Digital Lab) · MIT Open Source",
         footerCorp: "宝世企业官网 ↗",
-        toastAll: "已复制 BSLab 三件套安装命令，可直接粘贴至终端运行",
+        toastAll: "已复制 BSLab 四件套安装命令，可直接粘贴至终端运行",
         toastOne: "已复制安装命令：",
         toastCorpPlaceholder: "宝世企业官网链接位已预留，填入正式网址即可一键跳转"
       },
@@ -969,7 +987,7 @@
         heroTitle1: "Industrial Rigor for",
         heroTitle2: "Open-Source AI Tools",
         heroDesc: "An open-source digital lab born inside Baoshi — no weekend hype demos. We bring manufacturing-grade quality control, reliability, and long-term maintenance to every DeepSeek Harness (DSH) & DSH Go plugin.",
-        ctaCopyAll: "Copy All 3 Install Commands",
+        ctaCopyAll: "Copy All 4 Install Commands",
         ctaGithub: "★ Star on GitHub",
         ctaCorp: "About Baoshi →",
         m1: "Live Open-Source Products",
@@ -984,6 +1002,8 @@
         p2Desc: "65% sweet-spot auto /compact, sidebar project pin & AI finished/approval auto-pin, live ETA progress monitor, live-reload HTML error canvas, zero-dependency 3D (STL/3MF) manifold preview, and 16 Office document formats direct open.",
         p3Title: "5-Channel AI Image & Video Canvas",
         p3Desc: "Auto-fallback generation across Google Flow (Nano Banana 3), Veo image-to-video, Gemini/ChatGPT Web, GPT Image / FLUX & LocalAI — featuring pixel-locked numbered inpainting, offline BiRefNet cutout, layered SVG blocks & frame capture.",
+        p4Title: "Non-Intrusive Task & Approval Notify",
+        p4Desc: "Theme-aware frosted left-sidebar cards that never switch your active chat or steal focus, 15s auto-watch for long background tasks & approval/question blocks, in-place flash, macOS dual-monitor HUD, zero-permission meeting/screen-share shield & persistent tomorrow 09:30 snooze.",
         copy: "Copy",
         copied: "Copied ✓",
         appTitle: "PrismCap · Native macOS Screen Recording & Control Center",
@@ -1011,7 +1031,7 @@
         b3d: "Backed by real industrial operations for continuous maintenance alongside the DSH ecosystem.",
         footerCopy: "© 2026 Baoshi Digital Lab (BSLab) · MIT Open Source",
         footerCorp: "Baoshi Official Site ↗",
-        toastAll: "Copied install commands for all 3 BSLab plugins",
+        toastAll: "Copied install commands for all 4 BSLab plugins",
         toastOne: "Copied: ",
         toastCorpPlaceholder: "Corporate site link slot is ready — configure BAOSHI_OFFICIAL_URL to enable."
       }
@@ -1081,7 +1101,8 @@
       const all = [
         "dsh plugin add dsh-quota-gemini-bslab",
         "dsh plugin add dsh-compact-preview-bslab",
-        "dsh plugin add dsh-image-video-canvas-bslab"
+        "dsh plugin add dsh-image-video-canvas-bslab",
+        "dsh plugin add dsh-task-notify-bslab"
       ].join(" && ");
       await copyText(all);
       showToast(i18n[lang].toastAll);
