@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BSLab · 宝世数字实验室 | Open-Source AI Workflow Tools</title>
-  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 与 DSH Go 打造的开源 AI 效率插件全家桶：双环额度监控、上下文压缩与 3D 预览、多引擎 AI 生图与视频无限画布。" />
+  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 与 DSH Go 打造的开源 AI 效率插件全家桶：双环额度监控与免费 Gemini 中枢、上下文压缩与 3D 预览、五通道 AI 生图与视频无限画布、后台任务与审批零打断提醒。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Cpath d='M9 10h8a4 4 0 0 1 0 8H9V10zm0 8h9.5a4.5 4.5 0 0 1 0 9H9v-9z' fill='none' stroke='%23E5B869' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.5' fill='%2334D399'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -667,7 +667,7 @@
             <div class="sec-kicker">PRODUCTION SUITE · LIVE ON NPM & GITHUB</div>
             <h2 class="sec-title" data-i18n="sec1Title">BSLab 主力插件全家桶</h2>
           </div>
-          <p class="sec-sub" data-i18n="sec1Sub">全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。</p>
+          <p class="sec-sub" data-i18n="sec1Sub">4 款主力插件均已正式收录 DSH 官方插件市场，全面适配 DSH 0.3.0 与 DSH Go 手机端原生协议联动。</p>
         </div>
 
         <div class="grid-2">
@@ -675,12 +675,12 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v0.10.0</span>
+              <span class="ver" data-npm-pkg="dsh-quota-gemini-bslab">v0.11.0</span>
             </div>
             <h3 data-i18n="p1Title">额度监控与免费 Gemini 中枢</h3>
             <div class="pkg-name">dsh-quota-gemini-bslab</div>
             <p data-i18n="p1Desc">
-              统一监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道，以及 `/dsh-host` 远程排队安全重启。
+              按所选模型家族精准隔离并监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道、/md 长文档阅读与 /dsh-host 远程排队安全重启。
             </p>
             <div class="tags">
               <span class="tag">Antigravity</span>
@@ -703,12 +703,12 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v1.3.0</span>
+              <span class="ver" data-npm-pkg="dsh-compact-preview-bslab">v1.3.1</span>
             </div>
             <h3 data-i18n="p2Title">上下文压缩与全能预览工作台</h3>
             <div class="pkg-name">dsh-compact-preview-bslab</div>
             <p data-i18n="p2Desc">
-              65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。
+              65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶（完工已读自动缩回）、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。
             </p>
             <div class="tags">
               <span class="tag">65% Auto /compact</span>
@@ -731,7 +731,7 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v2.1.0</span>
+              <span class="ver" data-npm-pkg="dsh-image-video-canvas-bslab">v2.1.1</span>
             </div>
             <h3 data-i18n="p3Title">五通道 AI 生图与视频无限画布</h3>
             <div class="pkg-name">dsh-image-video-canvas-bslab</div>
@@ -759,7 +759,7 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v0.1.1</span>
+              <span class="ver" data-npm-pkg="dsh-task-notify-bslab">v0.1.2</span>
             </div>
             <h3 data-i18n="p4Title">后台任务完成与审批零打断提醒</h3>
             <div class="pkg-name">dsh-task-notify-bslab</div>
@@ -789,7 +789,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
               <span class="badge-native">◆ NATIVE MACOS APP</span>
-              <span class="ver">v0.6.1 · Open Source</span>
+              <span class="ver"><span data-gh-release="bslab-cn/PrismCap">v0.6.1</span> · Open Source</span>
             </div>
             <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;" data-i18n="appTitle">PrismCap（棱影）· 原生菜单栏录屏截屏控制中心</h3>
             <div class="pkg-name">bslab-cn/PrismCap</div>
@@ -938,11 +938,11 @@
         m3: "宿主核心侵入补丁",
         m4: "完全开源 · 持续维护",
         sec1Title: "BSLab 主力插件全家桶",
-        sec1Sub: "全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。",
+        sec1Sub: "4 款主力插件均已正式收录 DSH 官方插件市场，全面适配 DSH 0.3.0 与 DSH Go 手机端原生协议联动。",
         p1Title: "额度监控与免费 Gemini 中枢",
-        p1Desc: "统一监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道，以及 /dsh-host 远程排队安全重启。",
+        p1Desc: "按所选模型家族精准隔离并监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道、/md 长文档阅读与 /dsh-host 远程排队安全重启。",
         p2Title: "上下文压缩与全能预览工作台",
-        p2Desc: "65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。",
+        p2Desc: "65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶（完工已读自动缩回）、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。",
         p3Title: "五通道 AI 生图与视频无限画布",
         p3Desc: "串联 Google Flow（Nano Banana 3）、Veo 图生视频、Gemini/ChatGPT 网页端、GPT Image / FLUX 与本地 LocalAI 五通道智能接力；支持编号圈选像素锁精修、离线 BiRefNet 秒抠、自由积木转透明分层 SVG 与视频定格抽帧。",
         p4Title: "后台任务完成与审批零打断提醒",
@@ -958,8 +958,6 @@
         sec2Sub: "已在 BSLab 内部完成多轮高强度测试，即将陆续以 -bslab 系列开源上架。",
         l1Title: "多脑中立接入母舰",
         l1Desc: "活体探测可热拔插接入本机已登录的官方 OpenAI Codex 与独立 Claude Code，配备确定性高危红线审批桥、会话热接管与统一双池余量注册表。",
-        l2Title: "防烂尾 · 双屏物理注意力护航",
-        l2Desc: "副屏 AI 线程完工或待批时，避开打字与会议/投屏禁区，通过非抢焦点原生 HUD 预告后平滑居中呈报；批完自动退回副屏并还原前序应用焦点。",
         l3Title: "多屏自适应高清界面缩放",
         l3Desc: "外接高分大屏（如 Studio Display）时自动在笔记本副屏清晰放大全界面字体与按钮；拔掉带出门单屏使用或拖到大屏时自动恢复 100%，零弹窗偏移。",
         entTitle: "从实体制造到开源软件：同一套品控标准",
@@ -995,11 +993,11 @@
         m3: "Core Host Patches",
         m4: "Open Source · Active",
         sec1Title: "BSLab Production Suite",
-        sec1Sub: "Thoroughly tested with host admission security gates and native DSH Go mobile protocol support.",
+        sec1Sub: "All 4 plugins are officially listed in the DSH Plugin Market, fully compatible with DSH 0.3.0 and native DSH Go mobile protocol.",
         p1Title: "Quota Meter & Free Gemini Hub",
-        p1Desc: "Dual-ring 5h/weekly quota & reset countdown across Antigravity, Claude Code, Codex & Gemini; cache-aware smart reasoning-effort router, free 600K Gemini Desktop/Web dual-channel engine, and safe /dsh-host remote restarts.",
+        p1Desc: "Family-isolated dual-ring 5h/weekly quota & reset countdown across Antigravity, Claude Code, Codex & Gemini; cache-aware smart reasoning-effort router, free 600K Gemini Desktop/Web dual-channel engine, /md reader & safe /dsh-host remote restarts.",
         p2Title: "Context Compact & Preview Workbench",
-        p2Desc: "65% sweet-spot auto /compact, sidebar project pin & AI finished/approval auto-pin, live ETA progress monitor, live-reload HTML error canvas, zero-dependency 3D (STL/3MF) manifold preview, and 16 Office document formats direct open.",
+        p2Desc: "65% sweet-spot auto /compact, sidebar project pin & AI finished/approval auto-pin (auto-clears on read), live ETA progress monitor, live-reload HTML error canvas, zero-dependency 3D (STL/3MF) manifold preview, and 16 Office document formats direct open.",
         p3Title: "5-Channel AI Image & Video Canvas",
         p3Desc: "Auto-fallback generation across Google Flow (Nano Banana 3), Veo image-to-video, Gemini/ChatGPT Web, GPT Image / FLUX & LocalAI — featuring pixel-locked numbered inpainting, offline BiRefNet cutout, layered SVG blocks & frame capture.",
         p4Title: "Non-Intrusive Task & Approval Notify",
@@ -1015,8 +1013,6 @@
         sec2Sub: "Battle-tested inside BSLab and preparing for upcoming -bslab open-source releases.",
         l1Title: "Neutral Multi-Agent Provider Bridge",
         l1Desc: "Live-probe hot-swappable drivers connecting local OpenAI Codex and standalone Claude Code with deterministic safety approval gates, session attach, and unified quota snapshots.",
-        l2Title: "Physical Multi-Monitor Focus Guard",
-        l2Desc: "Surfaces finished or approval-pending AI threads via a non-activating macOS Swift HUD after typing pauses, respects screen-sharing shields, and returns DSH to the secondary monitor once done.",
         l3Title: "Multi-Display Auto UI Zoom",
         l3Desc: "Automatically scales interface fonts and controls cleanly on the laptop secondary display when attached to an external monitor (e.g. Studio Display), restoring 100% scale on single screen.",
         entTitle: "From Physical Manufacturing to Open Source: One Quality Standard",
@@ -1122,7 +1118,92 @@
       }
     });
 
+    async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: "application/json" } });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function readVersionCache(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.v !== "string" || Date.now() - parsed.ts > 15 * 60 * 1000) return null;
+        return parsed.v;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeVersionCache(key, ver) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ v: ver, ts: Date.now() }));
+      } catch {}
+    }
+
+    const SEMVER_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+    async function resolveNpmLatest(pkg) {
+      const cacheKey = `bslab:npm:${pkg}`;
+      const cached = readVersionCache(cacheKey);
+      if (cached) return cached;
+
+      const fromNpm = await fetchJsonWithTimeout(`https://registry.npmjs.org/${encodeURIComponent(pkg)}/latest`);
+      let ver = fromNpm && typeof fromNpm.version === "string" ? fromNpm.version.trim() : "";
+
+      if (!SEMVER_RE.test(ver)) {
+        const fromJsd = await fetchJsonWithTimeout(`https://data.jsdelivr.com/v1/packages/npm/${encodeURIComponent(pkg)}`);
+        const tagVer = fromJsd && fromJsd.tags && typeof fromJsd.tags.latest === "string" ? fromJsd.tags.latest.trim() : "";
+        ver = tagVer;
+      }
+
+      if (!SEMVER_RE.test(ver)) return null;
+      const formatted = ver.startsWith("v") ? ver : `v${ver}`;
+      writeVersionCache(cacheKey, formatted);
+      return formatted;
+    }
+
+    async function resolveGhLatestRelease(repo) {
+      const cacheKey = `bslab:gh:${repo}`;
+      const cached = readVersionCache(cacheKey);
+      if (cached) return cached;
+
+      const data = await fetchJsonWithTimeout(`https://api.github.com/repos/${repo}/releases/latest`);
+      const tag = data && typeof data.tag_name === "string" ? data.tag_name.trim() : "";
+      if (!SEMVER_RE.test(tag)) return null;
+      const formatted = tag.startsWith("v") ? tag : `v${tag}`;
+      writeVersionCache(cacheKey, formatted);
+      return formatted;
+    }
+
+    function syncLiveVersions() {
+      document.querySelectorAll("[data-npm-pkg]").forEach(el => {
+        const pkg = el.getAttribute("data-npm-pkg");
+        if (!pkg) return;
+        resolveNpmLatest(pkg).then(ver => {
+          if (ver && el.textContent !== ver) el.textContent = ver;
+        });
+      });
+      document.querySelectorAll("[data-gh-release]").forEach(el => {
+        const repo = el.getAttribute("data-gh-release");
+        if (!repo) return;
+        resolveGhLatestRelease(repo).then(ver => {
+          if (ver && el.textContent !== ver) el.textContent = ver;
+        });
+      });
+    }
+
     applyLang();
+    syncLiveVersions();
   </script>
 </body>
 </html>
