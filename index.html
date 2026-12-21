@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BSLab · 宝世数字实验室 | Open-Source AI Workflow Tools</title>
-  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 打造的开源 AI 工具矩阵：双环额度监控、上下文压缩与 3D 预览、五通道 AI 生图与视频画布、DSH Muscle Go 原生安卓客户端与 PrismCap 桌面工具。" />
+  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 打造的开源 AI 工具矩阵：5 款主力效率插件、DSH Muscle Go 原生轻量安卓客户端与 PrismCap 桌面工具。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Cpath d='M9 10h8a4 4 0 0 1 0 8H9V10zm0 8h9.5a4.5 4.5 0 0 1 0 9H9v-9z' fill='none' stroke='%23E5B869' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.5' fill='%2334D399'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -651,14 +651,14 @@
         </p>
 
         <div class="hero-cta">
-          <button class="btn-primary" id="copyAllBtn" type="button" data-i18n="ctaCopyAll">一键复制 4 件套安装命令</button>
+          <button class="btn-primary" id="copyAllBtn" type="button" data-i18n="ctaCopyAll">一键复制 5 件套安装命令</button>
           <a class="btn-secondary" href="https://github.com/bslab-cn" target="_blank" rel="noopener" data-i18n="ctaGithub">★ 访问 GitHub 主页</a>
           <a class="btn-secondary" href="#enterprise" data-i18n="ctaCorp">了解宝世母品牌 →</a>
         </div>
 
         <div class="metrics">
           <div class="metric">
-            <div class="metric-val">6</div>
+            <div class="metric-val">7</div>
             <div class="metric-label" data-i18n="m1">已上线开源产品</div>
           </div>
           <div class="metric">
@@ -684,7 +684,7 @@
             <div class="sec-kicker">PRODUCTION SUITE · LIVE ON NPM & GITHUB</div>
             <h2 class="sec-title" data-i18n="sec1Title">BSLab 主力插件全家桶</h2>
           </div>
-          <p class="sec-sub" data-i18n="sec1Sub">全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。</p>
+          <p class="sec-sub" data-i18n="sec1Sub">5 款主力插件均已正式上架 npm 与 GitHub，全面适配 DSH 0.3.0 与 DSH Go 手机端原生协议联动。</p>
         </div>
 
         <div class="grid-2">
@@ -692,12 +692,12 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v0.10.0</span>
+              <span class="ver" data-npm-pkg="dsh-quota-gemini-bslab">v0.12.0</span>
             </div>
             <h3 data-i18n="p1Title">额度监控与免费 Gemini 中枢</h3>
             <div class="pkg-name">dsh-quota-gemini-bslab</div>
             <p data-i18n="p1Desc">
-              统一监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道，以及 `/dsh-host` 远程排队安全重启。
+              按所选模型家族精准隔离并监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环余量、窗口时间基准线与重置倒计时；提供纯手动思考强度直选、局域网按需直连传文件、免费 60 万字 Gemini 双通道、/md 长文档阅读与 /dsh-host 远程排队安全重启。
             </p>
             <div class="tags">
               <span class="tag">Antigravity</span>
@@ -720,12 +720,12 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v1.3.0</span>
+              <span class="ver" data-npm-pkg="dsh-compact-preview-bslab">v1.3.2</span>
             </div>
             <h3 data-i18n="p2Title">上下文压缩与全能预览工作台</h3>
             <div class="pkg-name">dsh-compact-preview-bslab</div>
             <p data-i18n="p2Desc">
-              65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。
+              65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶（完工已读自动缩回）、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。
             </p>
             <div class="tags">
               <span class="tag">65% Auto /compact</span>
@@ -748,7 +748,7 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v2.1.0</span>
+              <span class="ver" data-npm-pkg="dsh-image-video-canvas-bslab">v2.1.1</span>
             </div>
             <h3 data-i18n="p3Title">五通道 AI 生图与视频无限画布</h3>
             <div class="pkg-name">dsh-image-video-canvas-bslab</div>
@@ -776,7 +776,7 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver">v0.1.1</span>
+              <span class="ver" data-npm-pkg="dsh-task-notify-bslab">v0.1.2</span>
             </div>
             <h3 data-i18n="p4Title">后台任务完成与审批零打断提醒</h3>
             <div class="pkg-name">dsh-task-notify-bslab</div>
@@ -799,6 +799,34 @@
               <a href="https://www.npmjs.com/package/dsh-task-notify-bslab" target="_blank" rel="noopener">npm ↗</a>
             </div>
           </article>
+
+          <!-- Plugin 5 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="badge-live">● LIVE ON NPM</span>
+              <span class="ver" data-npm-pkg="dsh-omni-link">v0.1.0</span>
+            </div>
+            <h3 data-i18n="p5Title">Codex &amp; Claude 原生全模态桥接</h3>
+            <div class="pkg-name">dsh-omni-link</div>
+            <p data-i18n="p5Desc">
+              将本机官方 OpenAI Codex（app-server）与 Claude Code（stream-json）原生接入 DSH 与 DSH Go：支持静态图、原声语音（免 ASR 转写损耗）与短视频（按秒抽帧＋完整音轨）混发输入，配备确定性高危红线审批桥、会话热接管与双环余量统计。
+            </p>
+            <div class="tags">
+              <span class="tag">Native Audio / Video</span>
+              <span class="tag">OpenAI Codex</span>
+              <span class="tag">Claude Code</span>
+              <span class="tag">Safety Gate</span>
+              <span class="tag">DSH Go</span>
+            </div>
+            <div class="cmd-box">
+              <code>dsh plugin add dsh-omni-link</code>
+              <button class="copy-btn" data-copy="dsh plugin add dsh-omni-link" data-i18n="copy">复制</button>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/bslab-cn/dsh-omni-link" target="_blank" rel="noopener">★ GitHub</a>
+              <a href="https://www.npmjs.com/package/dsh-omni-link" target="_blank" rel="noopener">npm ↗</a>
+            </div>
+          </article>
         </div>
 
         <!-- Native Android Open-Source App: DSH Muscle Go -->
@@ -806,7 +834,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
               <span class="badge-android">◆ NATIVE ANDROID APP</span>
-              <span class="ver">v1.2.2 · AGPL-3.0</span>
+              <span class="ver"><span data-gh-release="bslab-cn/dsh-muscle-go">v1.2.2</span> · AGPL-3.0</span>
             </div>
             <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;" data-i18n="muscleTitle">DSH Muscle Go · 原生轻量安卓客户端</h3>
             <div class="pkg-name">bslab-cn/dsh-muscle-go</div>
@@ -829,7 +857,7 @@
             </div>
             <div class="card-links">
               <a href="https://github.com/bslab-cn/dsh-muscle-go" target="_blank" rel="noopener" data-i18n="githubSrc">★ GitHub 源码</a>
-              <a href="https://github.com/bslab-cn/dsh-muscle-go/releases" target="_blank" rel="noopener" data-i18n="muscleRel">APK 下载 (v1.2.2) ↗</a>
+              <a href="https://github.com/bslab-cn/dsh-muscle-go/releases" target="_blank" rel="noopener" data-i18n="muscleRel">APK 下载 ↗</a>
             </div>
           </div>
         </article>
@@ -839,7 +867,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
               <span class="badge-native">◆ NATIVE MACOS APP</span>
-              <span class="ver">v0.6.1 · Open Source</span>
+              <span class="ver"><span data-gh-release="bslab-cn/PrismCap">v0.6.1</span> · Open Source</span>
             </div>
             <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;" data-i18n="appTitle">PrismCap（棱影）· 原生菜单栏录屏截屏控制中心</h3>
             <div class="pkg-name">bslab-cn/PrismCap</div>
@@ -884,15 +912,15 @@
               <span class="badge-lab">◆ COMING SOON</span>
               <span class="ver">v0.1.0</span>
             </div>
-            <h3 data-i18n="l1Title">多脑中立接入母舰</h3>
-            <div class="pkg-name">dsh-claude-codex-bridge-bslab (Planned)</div>
+            <h3 data-i18n="l1Title">双端动态活体主题引擎</h3>
+            <div class="pkg-name">dsh-live-theme-bslab (Planned)</div>
             <p data-i18n="l1Desc">
-              活体探测可热拔插接入本机已登录的官方 OpenAI Codex 与独立 Claude Code，配备确定性高危红线审批桥、会话热接管与统一双池余量注册表。
+              一句自然语言同步生成桌面端纯本地 SVG+CSS 实时动态主题与 DSH Go 手机端无缝循环主题包，零外部依赖、低占用不遮挡正文阅读。
             </p>
             <div class="tags">
-              <span class="tag">Claude Code</span>
-              <span class="tag">OpenAI Codex</span>
-              <span class="tag">Safety Gate</span>
+              <span class="tag">Live SVG+CSS</span>
+              <span class="tag">DSH Go ThemePack</span>
+              <span class="tag">Zero Bloat</span>
             </div>
           </article>
 
@@ -988,15 +1016,17 @@
         m3: "宿主核心侵入补丁",
         m4: "完全开源 · 持续维护",
         sec1Title: "BSLab 主力插件全家桶",
-        sec1Sub: "全部通过全量自动化测试与安全准入校验，支持 DSH 桌面端与 DSH Go 手机端原生协议联动。",
+        sec1Sub: "5 款主力插件均已正式上架 npm 与 GitHub，全面适配 DSH 0.3.0 与 DSH Go 手机端原生协议联动。",
         p1Title: "额度监控与免费 Gemini 中枢",
-        p1Desc: "统一监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环真实余量与重置倒计时；内置热缓存智能思考路由、免费 60 万字 Gemini 桌面端/网页双通道，以及 /dsh-host 远程排队安全重启。",
+        p1Desc: "按所选模型家族精准隔离并监控 Antigravity、Claude Code、Codex 与 Gemini 的 5 小时/周池双环余量、窗口时间基准线与重置倒计时；提供纯手动思考强度直选、局域网按需直连传文件、免费 60 万字 Gemini 双通道、/md 长文档阅读与 /dsh-host 远程排队安全重启。",
         p2Title: "上下文压缩与全能预览工作台",
-        p2Desc: "65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。",
+        p2Desc: "65% 黄金甜点区智能上下文自动压缩、侧栏项目置顶与 AI 完工/待批自动浮顶（完工已读自动缩回）、实时施工进度与 ETA 倒计时、热重载 HTML 纠错画布、零依赖 3D（STL/3MF）流形体检预览，以及 Word/Excel/PPT 等 16 类办公文档直开。",
         p3Title: "五通道 AI 生图与视频无限画布",
         p3Desc: "串联 Google Flow（Nano Banana 3）、Veo 图生视频、Gemini/ChatGPT 网页端、GPT Image / FLUX 与本地 LocalAI 五通道智能接力；支持编号圈选像素锁精修、离线 BiRefNet 秒抠、自由积木转透明分层 SVG 与视频定格抽帧。",
         p4Title: "后台任务完成与审批零打断提醒",
         p4Desc: "默认左侧工作区置顶清透磨砂呼吸卡片（绝不切走当前会话、不抢键盘焦点、跟随明暗主题与侧栏宽度），15 秒长任务与审批/提问阻塞全自动提醒；支持原地窗口闪动、macOS 双屏防打字 HUD、零权限活跃会议投屏避让与跨重启「明日 09:30 再办」。",
+        p5Title: "Codex & Claude 原生全模态桥接",
+        p5Desc: "将本机官方 OpenAI Codex（app-server）与 Claude Code（stream-json）原生接入 DSH 与 DSH Go：支持静态图、原声语音（免 ASR 转写损耗）与短视频（按秒抽帧＋完整音轨）混发输入，配备确定性高危红线审批桥、会话热接管与双环余量统计。",
         copy: "复制",
         copied: "已复制 ✓",
         githubSrc: "★ GitHub 源码",
@@ -1004,7 +1034,7 @@
         muscleDesc: "基于 Rust 通信底座（Noise IK 端到端加密）与 Kotlin Jetpack Compose 打造的独立原生安卓客户端，全功能仅约 6 MB：支持每轮性能遥测（tok/s 与缓存命中率）、龟兔赛跑额度续航预测、4 路流水线与同 WiFi 局域网直连传输、电脑副屏画圈标注、锁屏实况审批与原生桌面小组件。",
         muscleF1t: "约 6 MB 纯原生体积 · 全链路端到端加密",
         muscleF1d: "零遥测、零广告、毫秒级冷启；支持扫码配对、局域网、Tailscale 与 5 分钟 Docker 自建中转。",
-        muscleRel: "APK 下载 (v1.2.2) ↗",
+        muscleRel: "APK 下载 ↗",
         appTitle: "PrismCap（棱影）· 原生菜单栏录屏截屏控制中心",
         appDesc: "基于 Rust 零依赖核心与 macOS 原生 SwiftUI 打造的独立开源桌面工具：主打防卡死高帧录屏、零动画极速截屏、硬件快捷控制与轻量菜单栏常驻体验，用底层系统工程标准打磨日常生产力。",
         appF1t: "零依赖 Rust 内核 + 原生 SwiftUI",
@@ -1012,10 +1042,8 @@
         appRel: "Releases 下载 ↗",
         sec2Title: "实验室新品预告",
         sec2Sub: "已在 BSLab 内部完成多轮高强度测试，即将陆续以 -bslab 系列开源上架。",
-        l1Title: "多脑中立接入母舰",
-        l1Desc: "活体探测可热拔插接入本机已登录的官方 OpenAI Codex 与独立 Claude Code，配备确定性高危红线审批桥、会话热接管与统一双池余量注册表。",
-        l2Title: "防烂尾 · 双屏物理注意力护航",
-        l2Desc: "副屏 AI 线程完工或待批时，避开打字与会议/投屏禁区，通过非抢焦点原生 HUD 预告后平滑居中呈报；批完自动退回副屏并还原前序应用焦点。",
+        l1Title: "双端动态活体主题引擎",
+        l1Desc: "一句自然语言同步生成桌面端纯本地 SVG+CSS 实时动态主题与 DSH Go 手机端无缝循环主题包，零外部依赖、低占用不遮挡正文阅读。",
         l3Title: "多屏自适应高清界面缩放",
         l3Desc: "外接高分大屏（如 Studio Display）时自动在笔记本副屏清晰放大全界面字体与按钮；拔掉带出门单屏使用或拖到大屏时自动恢复 100%，零弹窗偏移。",
         entTitle: "从实体制造到开源软件：同一套品控标准",
@@ -1030,7 +1058,7 @@
         b3d: "依托宝世实体业务持续迭代，不弃坑、不锁死核心，与 DSH 生态共同演进。",
         footerCopy: "© 2026 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)",
         footerCorp: "宝世企业官网 ↗",
-        toastAll: "已复制 BSLab 四件套安装命令，可直接粘贴至终端运行",
+        toastAll: "已复制 BSLab 五件套安装命令，可直接粘贴至终端运行",
         toastOne: "已复制安装命令：",
         toastCorpPlaceholder: "宝世企业官网链接位已预留，填入正式网址即可一键跳转"
       },
@@ -1043,7 +1071,7 @@
         heroTitle1: "Industrial Rigor for",
         heroTitle2: "Open-Source AI Tools",
         heroDesc: "An open-source digital lab born inside Baoshi — no weekend hype demos. We bring manufacturing-grade quality control, reliability, and long-term maintenance to every DeepSeek Harness (DSH) & DSH Go plugin.",
-        ctaCopyAll: "Copy All 4 Install Commands",
+        ctaCopyAll: "Copy All 5 Install Commands",
         ctaGithub: "★ Star on GitHub",
         ctaCorp: "About Baoshi →",
         m1: "Live Open-Source Products",
@@ -1051,15 +1079,17 @@
         m3: "Core Host Patches",
         m4: "Open Source · Active",
         sec1Title: "BSLab Production Suite",
-        sec1Sub: "Thoroughly tested with host admission security gates and native DSH Go mobile protocol support.",
+        sec1Sub: "All 5 flagship plugins are live on npm & GitHub, fully compatible with DSH 0.3.0 and native DSH Go mobile protocol.",
         p1Title: "Quota Meter & Free Gemini Hub",
-        p1Desc: "Dual-ring 5h/weekly quota & reset countdown across Antigravity, Claude Code, Codex & Gemini; cache-aware smart reasoning-effort router, free 600K Gemini Desktop/Web dual-channel engine, and safe /dsh-host remote restarts.",
+        p1Desc: "Family-isolated dual-ring 5h/weekly quota with time-pace baseline & reset countdown across Antigravity, Claude Code, Codex & Gemini; manual reasoning-effort controls, LAN file transfer, free 600K Gemini Desktop/Web engine, /md reader & safe /dsh-host remote restarts.",
         p2Title: "Context Compact & Preview Workbench",
-        p2Desc: "65% sweet-spot auto /compact, sidebar project pin & AI finished/approval auto-pin, live ETA progress monitor, live-reload HTML error canvas, zero-dependency 3D (STL/3MF) manifold preview, and 16 Office document formats direct open.",
+        p2Desc: "65% sweet-spot auto /compact, sidebar project pin & AI finished/approval auto-pin (auto-clears on read), live ETA progress monitor, live-reload HTML error canvas, zero-dependency 3D (STL/3MF) manifold preview, and 16 Office document formats direct open.",
         p3Title: "5-Channel AI Image & Video Canvas",
         p3Desc: "Auto-fallback generation across Google Flow (Nano Banana 3), Veo image-to-video, Gemini/ChatGPT Web, GPT Image / FLUX & LocalAI — featuring pixel-locked numbered inpainting, offline BiRefNet cutout, layered SVG blocks & frame capture.",
         p4Title: "Non-Intrusive Task & Approval Notify",
         p4Desc: "Theme-aware frosted left-sidebar cards that never switch your active chat or steal focus, 15s auto-watch for long background tasks & approval/question blocks, in-place flash, macOS dual-monitor HUD, zero-permission meeting/screen-share shield & persistent tomorrow 09:30 snooze.",
+        p5Title: "Native Codex & Claude Multimodal Bridge",
+        p5Desc: "Connects local OpenAI Codex (app-server) and Claude Code (stream-json) into DSH & DSH Go with native vision, raw audio (zero ASR loss), and short-video (per-second frames + full audio track) input, deterministic safety approval gates, and session handoff.",
         copy: "Copy",
         copied: "Copied ✓",
         githubSrc: "★ GitHub",
@@ -1067,7 +1097,7 @@
         muscleDesc: "Standalone native Android client built on a Rust core (Noise IK E2EE) and Kotlin Jetpack Compose at ~6 MB: per-turn tok/s & cache-hit telemetry, tortoise-and-hare quota endurance pacing, 4-way pipelined + LAN direct transfers, remote desktop screen annotation, lock-screen approval alerts & native home widgets.",
         muscleF1t: "~6 MB Pure Native · End-to-End Encrypted",
         muscleF1d: "Zero telemetry, zero ads, instant launch — supports QR pairing, LAN, Tailscale & 5-minute self-hosted Docker relay.",
-        muscleRel: "Download APK (v1.2.2) ↗",
+        muscleRel: "Download APK ↗",
         appTitle: "PrismCap · Native macOS Screen Recording & Control Center",
         appDesc: "Standalone open-source macOS menu bar utility engineered with a zero-dependency Rust core and native SwiftUI: freeze-free screen recording, zero-animation instant capture, and quick hardware controls.",
         appF1t: "Zero-Dependency Rust Core + Native SwiftUI",
@@ -1075,10 +1105,8 @@
         appRel: "Releases ↗",
         sec2Title: "From the Lab · Coming Soon",
         sec2Sub: "Battle-tested inside BSLab and preparing for upcoming -bslab open-source releases.",
-        l1Title: "Neutral Multi-Agent Provider Bridge",
-        l1Desc: "Live-probe hot-swappable drivers connecting local OpenAI Codex and standalone Claude Code with deterministic safety approval gates, session attach, and unified quota snapshots.",
-        l2Title: "Physical Multi-Monitor Focus Guard",
-        l2Desc: "Surfaces finished or approval-pending AI threads via a non-activating macOS Swift HUD after typing pauses, respects screen-sharing shields, and returns DSH to the secondary monitor once done.",
+        l1Title: "Cross-Platform Live Theme Engine",
+        l1Desc: "Generate synced local SVG+CSS animated desktop themes and seamless looping DSH Go mobile ThemePacks from a single prompt with zero bloat.",
         l3Title: "Multi-Display Auto UI Zoom",
         l3Desc: "Automatically scales interface fonts and controls cleanly on the laptop secondary display when attached to an external monitor (e.g. Studio Display), restoring 100% scale on single screen.",
         entTitle: "From Physical Manufacturing to Open Source: One Quality Standard",
@@ -1093,7 +1121,7 @@
         b3d: "Backed by real industrial operations for continuous maintenance alongside the DSH ecosystem.",
         footerCopy: "© 2026 Baoshi Digital Lab (BSLab) · Open Source (MIT / AGPL-3.0)",
         footerCorp: "Baoshi Official Site ↗",
-        toastAll: "Copied install commands for all 4 BSLab plugins",
+        toastAll: "Copied install commands for all 5 BSLab plugins",
         toastOne: "Copied: ",
         toastCorpPlaceholder: "Corporate site link slot is ready — configure BAOSHI_OFFICIAL_URL to enable."
       }
@@ -1164,7 +1192,8 @@
         "dsh plugin add dsh-quota-gemini-bslab",
         "dsh plugin add dsh-compact-preview-bslab",
         "dsh plugin add dsh-image-video-canvas-bslab",
-        "dsh plugin add dsh-task-notify-bslab"
+        "dsh plugin add dsh-task-notify-bslab",
+        "dsh plugin add dsh-omni-link"
       ].join(" && ");
       await copyText(all);
       showToast(i18n[lang].toastAll);
@@ -1184,7 +1213,92 @@
       }
     });
 
+    async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: "application/json" } });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function readVersionCache(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.v !== "string" || Date.now() - parsed.ts > 15 * 60 * 1000) return null;
+        return parsed.v;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeVersionCache(key, ver) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ v: ver, ts: Date.now() }));
+      } catch {}
+    }
+
+    const SEMVER_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+    async function resolveNpmLatest(pkg) {
+      const cacheKey = `bslab:npm:${pkg}`;
+      const cached = readVersionCache(cacheKey);
+      if (cached) return cached;
+
+      const fromNpm = await fetchJsonWithTimeout(`https://registry.npmjs.org/${encodeURIComponent(pkg)}/latest`);
+      let ver = fromNpm && typeof fromNpm.version === "string" ? fromNpm.version.trim() : "";
+
+      if (!SEMVER_RE.test(ver)) {
+        const fromJsd = await fetchJsonWithTimeout(`https://data.jsdelivr.com/v1/packages/npm/${encodeURIComponent(pkg)}`);
+        const tagVer = fromJsd && fromJsd.tags && typeof fromJsd.tags.latest === "string" ? fromJsd.tags.latest.trim() : "";
+        ver = tagVer;
+      }
+
+      if (!SEMVER_RE.test(ver)) return null;
+      const formatted = ver.startsWith("v") ? ver : `v${ver}`;
+      writeVersionCache(cacheKey, formatted);
+      return formatted;
+    }
+
+    async function resolveGhLatestRelease(repo) {
+      const cacheKey = `bslab:gh:${repo}`;
+      const cached = readVersionCache(cacheKey);
+      if (cached) return cached;
+
+      const data = await fetchJsonWithTimeout(`https://api.github.com/repos/${repo}/releases/latest`);
+      const tag = data && typeof data.tag_name === "string" ? data.tag_name.trim() : "";
+      if (!SEMVER_RE.test(tag)) return null;
+      const formatted = tag.startsWith("v") ? tag : `v${tag}`;
+      writeVersionCache(cacheKey, formatted);
+      return formatted;
+    }
+
+    function syncLiveVersions() {
+      document.querySelectorAll("[data-npm-pkg]").forEach(el => {
+        const pkg = el.getAttribute("data-npm-pkg");
+        if (!pkg) return;
+        resolveNpmLatest(pkg).then(ver => {
+          if (ver && el.textContent !== ver) el.textContent = ver;
+        });
+      });
+      document.querySelectorAll("[data-gh-release]").forEach(el => {
+        const repo = el.getAttribute("data-gh-release");
+        if (!repo) return;
+        resolveGhLatestRelease(repo).then(ver => {
+          if (ver && el.textContent !== ver) el.textContent = ver;
+        });
+      });
+    }
+
     applyLang();
+    syncLiveVersions();
   </script>
 </body>
 </html>
