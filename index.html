@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BSLab · 宝世数字实验室 | Open-Source AI Workflow Tools</title>
-  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 与 DSH Go 打造的开源 AI 效率插件全家桶：双环额度监控、上下文压缩与 3D 预览、多引擎 AI 生图与视频无限画布。" />
+  <meta name="description" content="BSLab（宝世数字实验室 / Baoshi Digital Lab）— 为 DeepSeek Harness (DSH) 打造的开源 AI 工具矩阵：双环额度监控、上下文压缩与 3D 预览、五通道 AI 生图与视频画布、DSH Muscle Go 原生安卓客户端与 PrismCap 桌面工具。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Cpath d='M9 10h8a4 4 0 0 1 0 8H9V10zm0 8h9.5a4.5 4.5 0 0 1 0 9H9v-9z' fill='none' stroke='%23E5B869' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.5' fill='%2334D399'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -488,6 +488,23 @@
       color: var(--sky);
       border: 1px solid rgba(96, 165, 250, 0.34);
     }
+    .native-card.android-accent {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(52, 211, 153, 0.13), transparent 45%),
+        var(--bg-card);
+    }
+    .badge-android {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 34%, transparent);
+    }
 
     /* Enterprise Bridge */
     .bridge-card {
@@ -641,7 +658,7 @@
 
         <div class="metrics">
           <div class="metric">
-            <div class="metric-val">5</div>
+            <div class="metric-val">6</div>
             <div class="metric-label" data-i18n="m1">已上线开源产品</div>
           </div>
           <div class="metric">
@@ -653,7 +670,7 @@
             <div class="metric-label" data-i18n="m3">宿主核心侵入补丁</div>
           </div>
           <div class="metric">
-            <div class="metric-val">MIT</div>
+            <div class="metric-val">MIT / AGPL</div>
             <div class="metric-label" data-i18n="m4">完全开源 · 持续维护</div>
           </div>
         </div>
@@ -784,6 +801,39 @@
           </article>
         </div>
 
+        <!-- Native Android Open-Source App: DSH Muscle Go -->
+        <article class="native-card android-accent" id="dsh-muscle-go">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+              <span class="badge-android">◆ NATIVE ANDROID APP</span>
+              <span class="ver">v1.2.2 · AGPL-3.0</span>
+            </div>
+            <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px;" data-i18n="muscleTitle">DSH Muscle Go · 原生轻量安卓客户端</h3>
+            <div class="pkg-name">bslab-cn/dsh-muscle-go</div>
+            <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="muscleDesc">
+              基于 Rust 通信底座（Noise IK 端到端加密）与 Kotlin Jetpack Compose 打造的独立原生安卓客户端，全功能仅约 6 MB：支持每轮性能遥测（tok/s 与缓存命中率）、龟兔赛跑额度续航预测、4 路流水线与同 WiFi 局域网直连传输、电脑副屏画圈标注、锁屏实况审批与原生桌面小组件。
+            </p>
+            <div class="tags" style="margin-bottom: 0;">
+              <span class="tag">Rust + Compose</span>
+              <span class="tag">~6 MB APK</span>
+              <span class="tag">Noise IK E2EE</span>
+              <span class="tag">tok/s Telemetry</span>
+              <span class="tag">LAN Direct</span>
+              <span class="tag">Remote Screen</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="bridge-item">
+              <strong data-i18n="muscleF1t">约 6 MB 纯原生体积 · 全链路端到端加密</strong>
+              <span data-i18n="muscleF1d">零遥测、零广告、毫秒级冷启；支持扫码配对、局域网、Tailscale 与 5 分钟 Docker 自建中转。</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/bslab-cn/dsh-muscle-go" target="_blank" rel="noopener" data-i18n="githubSrc">★ GitHub 源码</a>
+              <a href="https://github.com/bslab-cn/dsh-muscle-go/releases" target="_blank" rel="noopener" data-i18n="muscleRel">APK 下载 (v1.2.2) ↗</a>
+            </div>
+          </div>
+        </article>
+
         <!-- Native macOS Open-Source App: PrismCap -->
         <article class="native-card" id="prismcap">
           <div>
@@ -904,7 +954,7 @@
     <div class="container footer-inner">
       <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
         <strong style="color: var(--text);">BSLab · bslab.cn</strong>
-        <span data-i18n="footerCopy">© 2026 宝世数字实验室 (Baoshi Digital Lab) · MIT Open Source</span>
+        <span data-i18n="footerCopy">© 2026 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)</span>
       </div>
       <div class="footer-links">
         <a class="corp-badge" id="corpFooterLink" href="https://www.baoshi-bio.com/" target="_blank" rel="noopener" data-i18n="footerCorp">宝世企业官网 ↗</a>
@@ -949,6 +999,12 @@
         p4Desc: "默认左侧工作区置顶清透磨砂呼吸卡片（绝不切走当前会话、不抢键盘焦点、跟随明暗主题与侧栏宽度），15 秒长任务与审批/提问阻塞全自动提醒；支持原地窗口闪动、macOS 双屏防打字 HUD、零权限活跃会议投屏避让与跨重启「明日 09:30 再办」。",
         copy: "复制",
         copied: "已复制 ✓",
+        githubSrc: "★ GitHub 源码",
+        muscleTitle: "DSH Muscle Go · 原生轻量安卓客户端",
+        muscleDesc: "基于 Rust 通信底座（Noise IK 端到端加密）与 Kotlin Jetpack Compose 打造的独立原生安卓客户端，全功能仅约 6 MB：支持每轮性能遥测（tok/s 与缓存命中率）、龟兔赛跑额度续航预测、4 路流水线与同 WiFi 局域网直连传输、电脑副屏画圈标注、锁屏实况审批与原生桌面小组件。",
+        muscleF1t: "约 6 MB 纯原生体积 · 全链路端到端加密",
+        muscleF1d: "零遥测、零广告、毫秒级冷启；支持扫码配对、局域网、Tailscale 与 5 分钟 Docker 自建中转。",
+        muscleRel: "APK 下载 (v1.2.2) ↗",
         appTitle: "PrismCap（棱影）· 原生菜单栏录屏截屏控制中心",
         appDesc: "基于 Rust 零依赖核心与 macOS 原生 SwiftUI 打造的独立开源桌面工具：主打防卡死高帧录屏、零动画极速截屏、硬件快捷控制与轻量菜单栏常驻体验，用底层系统工程标准打磨日常生产力。",
         appF1t: "零依赖 Rust 内核 + 原生 SwiftUI",
@@ -972,7 +1028,7 @@
         b2d: "从多模型算力调度、视觉与视频创作，到 3D 打印流形体检与手机端远程运维一站打通。",
         b3t: "长期主义企业背书",
         b3d: "依托宝世实体业务持续迭代，不弃坑、不锁死核心，与 DSH 生态共同演进。",
-        footerCopy: "© 2026 宝世数字实验室 (Baoshi Digital Lab) · MIT Open Source",
+        footerCopy: "© 2026 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)",
         footerCorp: "宝世企业官网 ↗",
         toastAll: "已复制 BSLab 四件套安装命令，可直接粘贴至终端运行",
         toastOne: "已复制安装命令：",
@@ -1006,6 +1062,12 @@
         p4Desc: "Theme-aware frosted left-sidebar cards that never switch your active chat or steal focus, 15s auto-watch for long background tasks & approval/question blocks, in-place flash, macOS dual-monitor HUD, zero-permission meeting/screen-share shield & persistent tomorrow 09:30 snooze.",
         copy: "Copy",
         copied: "Copied ✓",
+        githubSrc: "★ GitHub",
+        muscleTitle: "DSH Muscle Go · Native Lightweight Android Client",
+        muscleDesc: "Standalone native Android client built on a Rust core (Noise IK E2EE) and Kotlin Jetpack Compose at ~6 MB: per-turn tok/s & cache-hit telemetry, tortoise-and-hare quota endurance pacing, 4-way pipelined + LAN direct transfers, remote desktop screen annotation, lock-screen approval alerts & native home widgets.",
+        muscleF1t: "~6 MB Pure Native · End-to-End Encrypted",
+        muscleF1d: "Zero telemetry, zero ads, instant launch — supports QR pairing, LAN, Tailscale & 5-minute self-hosted Docker relay.",
+        muscleRel: "Download APK (v1.2.2) ↗",
         appTitle: "PrismCap · Native macOS Screen Recording & Control Center",
         appDesc: "Standalone open-source macOS menu bar utility engineered with a zero-dependency Rust core and native SwiftUI: freeze-free screen recording, zero-animation instant capture, and quick hardware controls.",
         appF1t: "Zero-Dependency Rust Core + Native SwiftUI",
@@ -1029,7 +1091,7 @@
         b2d: "Bridging multi-model routing, visual/video creation, 3D mesh checks, and mobile remote operations.",
         b3t: "Long-Term Enterprise Backing",
         b3d: "Backed by real industrial operations for continuous maintenance alongside the DSH ecosystem.",
-        footerCopy: "© 2026 Baoshi Digital Lab (BSLab) · MIT Open Source",
+        footerCopy: "© 2026 Baoshi Digital Lab (BSLab) · Open Source (MIT / AGPL-3.0)",
         footerCorp: "Baoshi Official Site ↗",
         toastAll: "Copied install commands for all 4 BSLab plugins",
         toastOne: "Copied: ",
