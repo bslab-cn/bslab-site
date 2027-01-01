@@ -336,6 +336,285 @@
       gap: 10px;
       margin-bottom: 14px;
     }
+
+    /* Preview Frame */
+    .preview-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .preview-frame:hover,
+    .preview-frame:focus-visible {
+      border-color: var(--accent-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      outline: none;
+    }
+    html[data-theme="light"] .preview-frame:hover,
+    html[data-theme="light"] .preview-frame:focus-visible {
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .preview-frame:hover .preview-img {
+      transform: scale(1.035);
+    }
+    .preview-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .preview-badge.gif-badge {
+      background: rgba(9, 11, 16, 0.78);
+      color: #f5d89e;
+      border: 1px solid rgba(229, 184, 105, 0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    }
+    .preview-frame[data-playing="true"] .preview-badge.gif-badge {
+      background: rgba(5, 150, 105, 0.88);
+      color: #ecfdf5;
+      border-color: rgba(110, 231, 183, 0.85);
+    }
+    .preview-badge.compare-badge,
+    .preview-badge.zoom-badge {
+      background: rgba(9, 11, 16, 0.72);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .preview-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 12px 9px;
+      background: linear-gradient(to top, rgba(9, 11, 16, 0.78), transparent);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .preview-frame:hover .preview-hint,
+    .preview-frame:focus-visible .preview-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(4, 6, 12, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-panel {
+      width: min(94vw, 1060px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      transform: scale(0.96) translateY(8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lightbox.open .lightbox-panel {
+      transform: scale(1) translateY(0);
+    }
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title-wrap {
+      min-width: 0;
+    }
+    .lightbox-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lightbox-pkg {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .lightbox-close {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .lightbox-close:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #05070b;
+      min-height: 280px;
+      max-height: 62vh;
+      padding: 12px;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .lightbox-stage {
+      background: #eef2f7;
+    }
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(62vh - 24px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.2s ease;
+    }
+    .lightbox-stage.loading img {
+      opacity: 0.45;
+    }
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .lightbox-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lb-tab {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .lb-tab:hover {
+      color: var(--text);
+      border-color: var(--accent-border);
+    }
+    .lb-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .lightbox-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .lb-cmd {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px 5px 12px;
+      border-radius: 9px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+    }
+    .lb-cmd code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text);
+    }
+    .lb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .lb-link:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    body.lb-open { overflow: hidden; }
     .badge-live {
       display: inline-flex;
       align-items: center;
@@ -466,8 +745,8 @@
         var(--bg-card);
       border: 1px solid var(--border-strong);
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
       align-items: center;
       box-shadow: var(--shadow);
       transition: border-color 0.2s ease, transform 0.2s ease;
@@ -692,7 +971,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-quota-gemini-bslab">v0.13.6</span>
+              <span class="ver" data-npm-pkg="dsh-quota-gemini-bslab">v0.13.7</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p1"
+              data-title-key="p1Title"
+              data-pkg="dsh-quota-gemini-bslab"
+              data-cmd="dsh plugin add dsh-quota-gemini-bslab"
+              data-static="assets/previews/quota-gemini.png"
+              data-gif="assets/previews/quota-gemini.gif">
+              <img class="preview-img" src="assets/previews/quota-gemini.png" alt="dsh-quota-gemini-bslab 额度监控与免费 Gemini 中枢" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p1Title">额度监控与免费 Gemini 中枢</h3>
             <div class="pkg-name">dsh-quota-gemini-bslab</div>
@@ -720,7 +1010,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-compact-preview-bslab">v1.4.1</span>
+              <span class="ver" data-npm-pkg="dsh-compact-preview-bslab">v1.4.2</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p2"
+              data-title-key="p2Title"
+              data-pkg="dsh-compact-preview-bslab"
+              data-cmd="dsh plugin add dsh-compact-preview-bslab"
+              data-static="assets/previews/compact-preview.png"
+              data-alt="assets/previews/compact-preview-2.png">
+              <img class="preview-img" src="assets/previews/compact-preview.png" alt="dsh-compact-preview-bslab 上下文压缩与全能预览工作台" loading="lazy" decoding="async" />
+              <span class="preview-badge compare-badge" data-i18n="compareBadge">⊞ 双图对比</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p2Title">上下文压缩与全能预览工作台</h3>
             <div class="pkg-name">dsh-compact-preview-bslab</div>
@@ -748,7 +1049,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-image-video-canvas-bslab">v2.2.2</span>
+              <span class="ver" data-npm-pkg="dsh-image-video-canvas-bslab">v2.2.3</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p3"
+              data-title-key="p3Title"
+              data-pkg="dsh-image-video-canvas-bslab"
+              data-cmd="dsh plugin add dsh-image-video-canvas-bslab"
+              data-static="assets/previews/image-video-canvas.png"
+              data-gif="assets/previews/image-video-canvas.gif">
+              <img class="preview-img" src="assets/previews/image-video-canvas.png" alt="dsh-image-video-canvas-bslab 五通道 AI 生图与视频无限画布" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p3Title">五通道 AI 生图与视频无限画布</h3>
             <div class="pkg-name">dsh-image-video-canvas-bslab</div>
@@ -776,7 +1088,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-task-notify-bslab">v0.1.6</span>
+              <span class="ver" data-npm-pkg="dsh-task-notify-bslab">v0.1.7</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p4"
+              data-title-key="p4Title"
+              data-pkg="dsh-task-notify-bslab"
+              data-cmd="dsh plugin add dsh-task-notify-bslab"
+              data-static="assets/previews/task-notify.png"
+              data-alt="assets/previews/task-notify-2.png">
+              <img class="preview-img" src="assets/previews/task-notify.png" alt="dsh-task-notify-bslab 后台任务完成与审批零打断提醒" loading="lazy" decoding="async" />
+              <span class="preview-badge compare-badge" data-i18n="compareBadge">⊞ 双图对比</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p4Title">后台任务完成与审批零打断提醒</h3>
             <div class="pkg-name">dsh-task-notify-bslab</div>
@@ -804,7 +1127,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-omni-link-bslab">v0.1.4</span>
+              <span class="ver" data-npm-pkg="dsh-omni-link-bslab">v0.1.5</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p5"
+              data-title-key="p5Title"
+              data-pkg="dsh-omni-link-bslab"
+              data-cmd="dsh plugin add dsh-omni-link-bslab"
+              data-static="assets/previews/omni-link.png"
+              data-alt="assets/previews/omni-link-2.png">
+              <img class="preview-img" src="assets/previews/omni-link.png" alt="dsh-omni-link-bslab Codex & Claude 原生全模态桥接" loading="lazy" decoding="async" />
+              <span class="preview-badge compare-badge" data-i18n="compareBadge">⊞ 双图对比</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p5Title">Codex &amp; Claude 原生全模态桥接</h3>
             <div class="pkg-name">dsh-omni-link-bslab</div>
@@ -832,7 +1166,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-compact-layout-bslab">v0.3.1</span>
+              <span class="ver" data-npm-pkg="dsh-compact-layout-bslab">v0.3.2</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p6"
+              data-title-key="p6Title"
+              data-pkg="dsh-compact-layout-bslab"
+              data-cmd="dsh plugin add dsh-compact-layout-bslab"
+              data-static="assets/previews/compact-layout.png"
+              data-gif="assets/previews/compact-layout.gif">
+              <img class="preview-img" src="assets/previews/compact-layout.png" alt="dsh-compact-layout-bslab 昼夜主题皮肤与高密度极简布局" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p6Title">昼夜主题皮肤与高密度极简布局</h3>
             <div class="pkg-name">dsh-compact-layout-bslab</div>
@@ -860,7 +1205,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-screenshot-bslab">v0.2.3</span>
+              <span class="ver" data-npm-pkg="dsh-screenshot-bslab">v0.2.4</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p7"
+              data-title-key="p7Title"
+              data-pkg="dsh-screenshot-bslab"
+              data-cmd="dsh plugin add dsh-screenshot-bslab"
+              data-static="assets/previews/screenshot.png"
+              data-gif="assets/previews/screenshot.gif">
+              <img class="preview-img" src="assets/previews/screenshot.png" alt="dsh-screenshot-bslab 一键区域截屏与 Retina 高清标注" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p7Title">一键区域截屏与 Retina 高清标注</h3>
             <div class="pkg-name">dsh-screenshot-bslab</div>
@@ -888,7 +1244,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-ui-zoom-bslab">v0.1.3</span>
+              <span class="ver" data-npm-pkg="dsh-ui-zoom-bslab">v0.1.4</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p8"
+              data-title-key="p8Title"
+              data-pkg="dsh-ui-zoom-bslab"
+              data-cmd="dsh plugin add dsh-ui-zoom-bslab"
+              data-static="assets/previews/ui-zoom.png"
+              data-alt="assets/previews/ui-zoom-2.png">
+              <img class="preview-img" src="assets/previews/ui-zoom.png" alt="dsh-ui-zoom-bslab 多屏自适应全界面清晰放大" loading="lazy" decoding="async" />
+              <span class="preview-badge compare-badge" data-i18n="compareBadge">⊞ 双图对比</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p8Title">多屏自适应全界面清晰放大</h3>
             <div class="pkg-name">dsh-ui-zoom-bslab</div>
@@ -915,7 +1282,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-video-review-bslab">v0.1.2</span>
+              <span class="ver" data-npm-pkg="dsh-video-review-bslab">v0.1.3</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p9"
+              data-title-key="p9Title"
+              data-pkg="dsh-video-review-bslab"
+              data-cmd="dsh plugin add dsh-video-review-bslab"
+              data-static="assets/previews/video-review.png"
+              data-gif="assets/previews/video-review.gif">
+              <img class="preview-img" src="assets/previews/video-review.png" alt="dsh-video-review-bslab 视频精审、逐帧圈选批注与语音打点" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p9Title">视频精审、逐帧圈选批注与语音打点</h3>
             <div class="pkg-name">dsh-video-review-bslab</div>
@@ -943,7 +1321,18 @@
           <article class="card">
             <div class="card-top">
               <span class="badge-live">● LIVE ON NPM</span>
-              <span class="ver" data-npm-pkg="dsh-token-ledger-bslab">v0.3.1</span>
+              <span class="ver" data-npm-pkg="dsh-token-ledger-bslab">v0.3.2</span>
+            </div>
+            <div class="preview-frame" role="button" tabindex="0"
+              data-lb-id="p10"
+              data-title-key="p10Title"
+              data-pkg="dsh-token-ledger-bslab"
+              data-cmd="dsh plugin add dsh-token-ledger-bslab"
+              data-static="assets/previews/token-ledger.png"
+              data-gif="assets/previews/token-ledger.gif">
+              <img class="preview-img" src="assets/previews/token-ledger.png" alt="dsh-token-ledger-bslab 多平台算力总账与订阅回本估值" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
             </div>
             <h3 data-i18n="p10Title">多平台算力总账与订阅回本估值</h3>
             <div class="pkg-name">dsh-token-ledger-bslab</div>
@@ -991,6 +1380,18 @@
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="preview-frame" style="margin-bottom: 0;" role="button" tabindex="0"
+              data-lb-id="muscle"
+              data-title-key="muscleTitle"
+              data-pkg="bslab-cn/dsh-muscle-go-bslab"
+              data-gh-url="https://github.com/bslab-cn/dsh-muscle-go-bslab"
+              data-rel-url="https://github.com/bslab-cn/dsh-muscle-go-bslab/releases"
+              data-rel-key="muscleRel"
+              data-static="assets/previews/muscle-go.png">
+              <img class="preview-img" src="assets/previews/muscle-go.png" alt="DSH Muscle Go 原生轻量安卓随身驾驶舱" loading="lazy" decoding="async" />
+              <span class="preview-badge zoom-badge" data-i18n="zoomBadge">↗ 高清预览</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
+            </div>
             <div class="bridge-item">
               <strong data-i18n="muscleF1t">6.5 MB 纯原生 · 语音驾驶舱 + 双端直控</strong>
               <span data-i18n="muscleF1d">开车走路零额外扣费听简报口述回令、视觉操控手机与 Mac 实时副屏画红圈问 AI；支持大流帧分块高速传输与 SHA-256 校验一键升级，零遥测、端到端加密。</span>
@@ -1023,6 +1424,19 @@
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="preview-frame" style="margin-bottom: 0;" role="button" tabindex="0"
+              data-lb-id="prismcap"
+              data-title-key="appTitle"
+              data-pkg="bslab-cn/PrismCap"
+              data-gh-url="https://github.com/bslab-cn/PrismCap"
+              data-rel-url="https://github.com/bslab-cn/PrismCap/releases"
+              data-rel-key="appRel"
+              data-static="assets/previews/prismcap.png"
+              data-gif="assets/previews/prismcap.gif">
+              <img class="preview-img" src="assets/previews/prismcap.png" alt="PrismCap 原生菜单栏录屏截屏控制中心" loading="lazy" decoding="async" />
+              <span class="preview-badge gif-badge" data-i18n="gifBadge">▶ GIF 动图演示</span>
+              <span class="preview-hint" data-i18n="previewHint">点击放大预览 ↗</span>
+            </div>
             <div class="bridge-item">
               <strong data-i18n="appF1t">零依赖 Rust 内核 + 原生 SwiftUI</strong>
               <span data-i18n="appF1d">告别臃肿 Electron 内存占用，冷启瞬开、录屏稳如磐石。</span>
@@ -1106,7 +1520,7 @@
     <div class="container footer-inner">
       <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
         <strong style="color: var(--text);">BSLab · bslab.cn</strong>
-        <span data-i18n="footerCopy">© 2026 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)</span>
+        <span data-i18n="footerCopy">© 2026–2027 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)</span>
       </div>
       <div class="footer-links">
         <a class="corp-badge" id="corpFooterLink" href="https://www.baoshi-bio.com/" target="_blank" rel="noopener" data-i18n="footerCorp">宝世企业官网 ↗</a>
@@ -1115,6 +1529,25 @@
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-panel" id="lightboxPanel">
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <div class="lightbox-title" id="lbTitle"></div>
+          <div class="lightbox-pkg" id="lbPkg"></div>
+        </div>
+        <button class="lightbox-close" id="lbClose" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="lightbox-stage" id="lbStage">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <div class="lightbox-tabs" id="lbTabs"></div>
+        <div class="lightbox-action" id="lbAction"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -1188,8 +1621,17 @@
         b2d: "从多模型算力调度、视觉与视频创作，到 3D 打印流形体检与手机端远程运维一站打通。",
         b3t: "长期主义企业背书",
         b3d: "依托宝世实体业务持续迭代，不弃坑、不锁死核心，与 DSH 生态共同演进。",
-        footerCopy: "© 2026 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)",
+        footerCopy: "© 2026–2027 宝世数字实验室 (Baoshi Digital Lab) · Open Source (MIT / AGPL-3.0)",
         footerCorp: "宝世企业官网 ↗",
+        gifBadge: "▶ GIF 动图演示",
+        gifPlayingBadge: "● 正在播放 GIF",
+        compareBadge: "⊞ 双图对比",
+        zoomBadge: "↗ 高清预览",
+        previewHint: "点击放大预览 ↗",
+        lbTabStatic: "静态高清图",
+        lbTabGif: "▶ GIF 动图演示",
+        lbTabView1: "图 1 · 主界面",
+        lbTabView2: "图 2 · 细节对比",
         toastAll: "已复制 BSLab 十件套安装命令，可直接粘贴至终端运行",
         toastOne: "已复制安装命令：",
         toastCorpPlaceholder: "宝世企业官网链接位已预留，填入正式网址即可一键跳转"
@@ -1259,8 +1701,17 @@
         b2d: "Bridging multi-model routing, visual/video creation, 3D mesh checks, and mobile remote operations.",
         b3t: "Long-Term Enterprise Backing",
         b3d: "Backed by real industrial operations for continuous maintenance alongside the DSH ecosystem.",
-        footerCopy: "© 2026 Baoshi Digital Lab (BSLab) · Open Source (MIT / AGPL-3.0)",
+        footerCopy: "© 2026–2027 Baoshi Digital Lab (BSLab) · Open Source (MIT / AGPL-3.0)",
         footerCorp: "Baoshi Official Site ↗",
+        gifBadge: "▶ GIF Demo",
+        gifPlayingBadge: "● Playing GIF",
+        compareBadge: "⊞ 2 Views",
+        zoomBadge: "↗ HD Preview",
+        previewHint: "Click to expand ↗",
+        lbTabStatic: "Static HD",
+        lbTabGif: "▶ Animated GIF",
+        lbTabView1: "View 1 · Main",
+        lbTabView2: "View 2 · Detail",
         toastAll: "Copied install commands for all 10 BSLab plugins",
         toastOne: "Copied: ",
         toastCorpPlaceholder: "Corporate site link slot is ready — configure BAOSHI_OFFICIAL_URL to enable."
@@ -1441,6 +1892,182 @@
         });
       });
     }
+
+    // Preview frame hover GIF switching + Lightbox modal
+    const lightbox = document.getElementById("lightbox");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbPkg = document.getElementById("lbPkg");
+    const lbStage = document.getElementById("lbStage");
+    const lbImg = document.getElementById("lbImg");
+    const lbTabs = document.getElementById("lbTabs");
+    const lbAction = document.getElementById("lbAction");
+    const lbClose = document.getElementById("lbClose");
+    let activeFrame = null;
+    let activeMediaUrl = "";
+
+    function setLbImage(src, altText) {
+      if (!src) return;
+      activeMediaUrl = src;
+      lbStage.classList.add("loading");
+      lbImg.alt = altText || "";
+      lbImg.onload = () => lbStage.classList.remove("loading");
+      lbImg.onerror = () => lbStage.classList.remove("loading");
+      lbImg.src = src;
+    }
+
+    function renderLightbox() {
+      if (!activeFrame) return;
+      const dict = i18n[lang];
+      const titleKey = activeFrame.getAttribute("data-title-key");
+      const title = (titleKey && dict[titleKey]) || activeFrame.getAttribute("data-pkg") || "";
+      const pkg = activeFrame.getAttribute("data-pkg") || "";
+      const staticSrc = activeFrame.getAttribute("data-static") || "";
+      const gifSrc = activeFrame.getAttribute("data-gif") || "";
+      const altSrc = activeFrame.getAttribute("data-alt") || "";
+      const cmd = activeFrame.getAttribute("data-cmd") || "";
+      const ghUrl = activeFrame.getAttribute("data-gh-url") || "";
+      const relUrl = activeFrame.getAttribute("data-rel-url") || "";
+      const relKey = activeFrame.getAttribute("data-rel-key") || "appRel";
+
+      lbTitle.textContent = title;
+      lbPkg.textContent = pkg;
+
+      lbTabs.innerHTML = "";
+      const options = [];
+      if (gifSrc) {
+        options.push({ src: staticSrc, label: dict.lbTabStatic });
+        options.push({ src: gifSrc, label: dict.lbTabGif });
+      } else if (altSrc) {
+        options.push({ src: staticSrc, label: dict.lbTabView1 });
+        options.push({ src: altSrc, label: dict.lbTabView2 });
+      }
+      if (options.length > 0) {
+        options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lb-tab" + ((activeMediaUrl === opt.src || (!activeMediaUrl && idx === 0)) ? " active" : "");
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            lbTabs.querySelectorAll(".lb-tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            setLbImage(opt.src, title);
+          });
+          lbTabs.appendChild(btn);
+        });
+      }
+
+      lbAction.innerHTML = "";
+      if (cmd) {
+        const wrap = document.createElement("div");
+        wrap.className = "lb-cmd";
+        const codeEl = document.createElement("code");
+        codeEl.textContent = cmd;
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-btn";
+        copyBtn.textContent = dict.copy;
+        copyBtn.addEventListener("click", async () => {
+          await copyText(cmd);
+          copyBtn.classList.add("copied");
+          copyBtn.textContent = dict.copied;
+          showToast(dict.toastOne + cmd);
+          setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.textContent = i18n[lang].copy;
+          }, 1600);
+        });
+        wrap.appendChild(codeEl);
+        wrap.appendChild(copyBtn);
+        lbAction.appendChild(wrap);
+      } else if (ghUrl || relUrl) {
+        if (ghUrl) {
+          const a = document.createElement("a");
+          a.className = "lb-link";
+          a.href = ghUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = dict.githubSrc;
+          lbAction.appendChild(a);
+        }
+        if (relUrl) {
+          const a = document.createElement("a");
+          a.className = "lb-link";
+          a.href = relUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = dict[relKey] || "Releases ↗";
+          lbAction.appendChild(a);
+        }
+      }
+    }
+
+    function openLightbox(frame) {
+      activeFrame = frame;
+      const staticSrc = frame.getAttribute("data-static") || "";
+      const gifSrc = frame.getAttribute("data-gif") || "";
+      const initialSrc = frame.getAttribute("data-playing") === "true" && gifSrc ? gifSrc : staticSrc;
+      activeMediaUrl = initialSrc;
+      renderLightbox();
+      setLbImage(initialSrc, lbTitle.textContent);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lb-open");
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lb-open");
+      activeFrame = null;
+      activeMediaUrl = "";
+    }
+
+    document.querySelectorAll(".preview-frame").forEach(frame => {
+      const img = frame.querySelector(".preview-img");
+      const badge = frame.querySelector(".gif-badge");
+      const staticSrc = frame.getAttribute("data-static");
+      const gifSrc = frame.getAttribute("data-gif");
+
+      if (gifSrc && img) {
+        frame.addEventListener("mouseenter", () => {
+          frame.setAttribute("data-playing", "true");
+          if (badge) badge.textContent = i18n[lang].gifPlayingBadge;
+          img.src = gifSrc;
+        });
+        frame.addEventListener("mouseleave", () => {
+          frame.removeAttribute("data-playing");
+          if (badge) badge.textContent = i18n[lang].gifBadge;
+          if (staticSrc) img.src = staticSrc;
+        });
+      }
+
+      frame.addEventListener("click", () => openLightbox(frame));
+      frame.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(frame);
+        }
+      });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+
+    const origApplyLang = applyLang;
+    applyLang = function() {
+      origApplyLang();
+      if (lightbox.classList.contains("open") && activeFrame) {
+        renderLightbox();
+      }
+    };
 
     applyLang();
     syncLiveVersions();
